@@ -1,371 +1,536 @@
-<!doctype html>
-<html lang="en" data-base="" data-v3="img/v3/">
-<head>
+<!DOCTYPE html>
+<html lang="en"><head>
 <meta charset="utf-8">
+<title>Aurora</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurora research</title>
-<meta name="description" content="How Aurora, a system that gives a program a canvas and a small set of commands, changed from a pattern engine to language models drawing to a blank-slate agent, and what each version showed.">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script>(function(){var h=decodeURIComponent(location.hash.slice(1)),m=["abstract","availability","dataset","h-abstract","h-availability","h-dataset","h-limitations","h-observations","h-protocol","h-question","h-researcher","h-system","limitations","observations","protocol","question","system"];if(h&&m.indexOf(h)>=0)location.replace("pilot/#"+encodeURIComponent(h));})();</script>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/dc-runtime.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1280"><meta name="hz:canvas-height" content="5200"></head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#0A0F1E}
+a{color:#38BDF8}a:hover{color:#7DD3FC}
+html{scroll-behavior:smooth}
+@keyframes auroraPulse{50%{opacity:.25}}
+@keyframes curtain{from{transform:scaleY(.5);opacity:.35}to{transform:scaleY(1);opacity:1}}
+@keyframes sway{from{rotate:z -46deg}to{rotate:z -30deg}}
+@keyframes swingA{from{rotate:x -32deg}to{rotate:x 32deg}}
+@keyframes swingB{from{rotate:x 32deg}to{rotate:x -32deg}}
+@keyframes walk{0%{translate:4em 5em;rotate:z -90deg}17.2%{translate:13em 5em;rotate:z -90deg}18.7%{translate:13em 5em;rotate:z -180deg}23.5%{translate:13em 2.5em;rotate:z -180deg}25%{translate:13em 2.5em;rotate:z -360deg}29.8%{translate:13em 5em;rotate:z -360deg}31.3%{translate:13em 5em;rotate:z -270deg}48.5%{translate:4em 5em;rotate:z -270deg}50%{translate:4em 5em;rotate:z -360deg}60.5%{translate:4em 10.5em;rotate:z -360deg}62%{translate:4em 10.5em;rotate:z -450deg}73.5%{translate:10em 10.5em;rotate:z -450deg}75%{translate:10em 10.5em;rotate:z -630deg}86.5%{translate:4em 10.5em;rotate:z -630deg}88%{translate:4em 10.5em;rotate:z -540deg}98.5%{translate:4em 5em;rotate:z -540deg}100%{translate:4em 5em;rotate:z -450deg}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rail{animation:grow linear both;animation-timeline:view();animation-range:entry 20% exit 70%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #E6EAF2; background: #0A0F1E" data-canvas-width="1280" data-canvas-height="5200" data-document-role="page" data-label="Aurora home">
 
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="s-lab">
-<a class="skip" href="#main">Skip to content</a>
-<button class="themebtn btn" type="button">Theme: Auto</button>
-<header class="hero" data-hero="ascii">
-  <div class="wrap hero-in">
-  <div class="hero-text">
-  <p class="kicker">Aurora research</p>
-  <h1>Aurora: from pattern engine to blank-slate agent</h1>
-  <p class="dek">Aurora gives a program a canvas and a small set of commands and records what it does. Since the reward code was removed (chapter 3), nothing rewards it. This page follows the system in six chapters, from a generative pattern engine to language models choosing every stroke to an agent that has to learn what its actions do. Each chapter leads with what it revealed and cites its evidence.</p>
-  <p class="question"><b>The question.</b> What does a language model produce when it is given a canvas, a small command vocabulary and no reward signal? And how does that output change when the model can perceive the results of its own actions?</p>
-  <p class="byline"><strong>Elijah Sylar Camp</strong> · Last updated 2026-10-27 · <a href="pilot/">Pilot report (appendix)</a></p>
-  </div>
-  <figure class="hero-fig">
-    <div class="asciiwrap"><pre class="ascii hero-grid" aria-hidden="true"></pre></div>
-    <div class="hero-ctl"><button type="button" class="btn" data-hero-toggle data-play="Play replay" data-pause="Pause replay">Pause replay</button><span data-hero-step aria-live="off">Step 86 of 86</span><span class="hero-cap">Replay of one rebuild session, step by step. Shakedown 1e, session 900015, phi4-mini.</span></div>
-  </figure>
-  </div>
-</header>
-<nav class="track" data-track aria-label="Sections">
-  <ol>
-    <li><a href="#c1" data-ch="c1"><span class="tn">1. A pattern engine</span><span class="td">2025-05-31 to 2025-07</span></a></li>
-    <li><a href="#c2" data-ch="c2"><span class="tn">2. A language model takes the pen</span><span class="td">from 2025-07-24</span></a></li>
-    <li><a href="#c3" data-ch="c3"><span class="tn">3. Taking out the reward signal</span><span class="td">2025-12-02 and 2026-02-25</span></a></li>
-    <li><a href="#c4" data-ch="c4"><span class="tn">4. The pilot: many models, one database</span><span class="td">2026-03-07 to 2026-06-14</span></a></li>
-    <li><a href="#c5" data-ch="c5"><span class="tn">5. Review and rebuild</span><span class="td">2026-09-20 to 2026-10-26</span></a></li>
-    <li><a href="#c6" data-ch="c6"><span class="tn">6. v3: learning what actions do, without language</span><span class="td">from 2026-10-21</span></a></li>
-    <li class="extra"><a href="#side" data-ch="side"><span class="tn">Side branches</span></a></li>
-    <li class="extra"><a href="#terms" data-ch="terms"><span class="tn">Terms</span></a></li>
-    <li class="extra"><a href="#method" data-ch="method"><span class="tn">How to read the evidence</span></a></li>
-    <li class="extra"><a href="#researcher" data-ch="researcher"><span class="tn">Researcher</span></a></li>
-  </ol>
-  <div class="prog" aria-hidden="true"><i></i></div>
+<header style="max-width: 1080px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px">
+<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #E6EAF2; text-decoration: none; padding: 10px 0">Aurora</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px">
+<a href="#live" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Live</a>
+<a href="#how" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">How it works</a>
+<a href="#results" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Results</a>
+<a href="#timeline" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Timeline</a>
+<a href="#about" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Elijah Sylar Camp</a>
 </nav>
-<main id="main">
-<section class="keys" aria-labelledby="h-keys">
-<div class="wrap">
-  <h2 id="h-keys">Key results so far</h2>
-  <ul>
-    <li>With the text grid, reordering the command list shifted five models' <span class="term" tabindex="0" aria-describedby="tip-14">first-token probabilities<span class="tip" role="tooltip" id="tip-14">The probabilities a model assigns to each possible first token of its reply.</span></span> (<span class="term" tabindex="0" aria-describedby="tip-15">total variation distance<span class="tip" role="tooltip" id="tip-15">Half the summed absolute difference between two probability distributions: 0 when they are identical, 1 when they do not overlap.</span></span> 0.24 to 0.55) more than any of six real canvases did (0.04 to 0.21). For llama2, the probability of "up" was 0.256 with "up" listed first and 0.002 with "left" first. <a href="#c5">Chapter 5</a>, preliminary.</li>
-    <li>A vision model's horizontal moves went right 72% of the time on canvases with more marks on the right, and 70% on the same canvases mirrored. <a href="#c5">Chapter 5</a>, vision-branch probe.</li>
-    <li>Without language, a forward model trained on random actions got a mean of 9.52 cells wrong per step, against 31.2 that changed; fed its own predictions, it first misplaced the hand at step 19. <a href="#c6">Chapter 6</a>.</li>
-  </ul>
-</div>
-</section>
+</header>
 
-<section class="tlsec" aria-labelledby="h-contents">
-<div class="wrap">
-  <h2 id="h-contents">Contents</h2>
-  <ol class="tl" style="--rows:7">
-    <li class="ch" style="--row:0;--x0:0.00%;--x1:11.78%;--w:11.78%;--accent:var(--a1)"><span class="bar"></span><span class="lab"><span class="d">2025-05-31 to 2025-07</span><a href="#c1">1. A pattern engine</a></span></li>
-    <li class="ch" style="--row:1;--x0:10.42%;--x1:54.05%;--w:43.63%;--accent:var(--a2)"><span class="bar"></span><span class="lab"><span class="d">from 2025-07-24</span><a href="#c2">2. A language model takes the pen</a></span></li>
-    <li class="ch" style="--row:2;--x0:35.71%;--x1:52.12%;--w:16.41%;--accent:var(--a3)"><span class="bar"></span><span class="lab"><span class="d">2025-12-02 and 2026-02-25</span><a href="#c3">3. Taking out the reward signal</a></span></li>
-    <li class="ch" style="--row:3;--x0:54.05%;--x1:73.17%;--w:19.11%;--accent:var(--a4)"><span class="bar"></span><span class="lab"><span class="d">2026-03-07 to 2026-06-14</span><a href="#c4">4. The pilot: many models, one database</a></span></li>
-    <li class="ch flip" style="--row:4;--x0:92.08%;--x1:99.03%;--w:6.95%;--accent:var(--a5)"><span class="bar"></span><span class="lab"><span class="d">2026-09-20 to 2026-10-26</span><a href="#c5">5. Review and rebuild</a></span></li>
-    <li class="ch flip" style="--row:5;--x0:98.07%;--x1:99.23%;--w:1.16%;--accent:var(--a6)"><span class="bar"></span><span class="lab"><span class="d">from 2026-10-21</span><a href="#c6">6. v3: learning what actions do, without language</a></span></li>
-    <li class="side flip" style="--row:6;--x0:93.24%;--x1:98.26%;--w:5.02%;--accent:var(--muted)"><span class="bar"></span><span class="lab"><span class="d">2026-09 to 2026-10</span><a href="#side">Side branches</a></span></li>
-    <li class="axis" aria-hidden="true"><span style="--x:0%">2025-05-31</span><span style="--x:41.51%">2026</span><span style="--x:100%">2026-10</span></li>
-  </ol>
-  <ul class="tl-more">
-    <li><span class="d">notes</span><a href="#terms">Terms</a> · <a href="#method">How to read the evidence</a></li>
-    <li><span class="d">about</span><a href="#researcher">Researcher</a></li>
-  </ul>
+<section id="top" style="position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; filter: blur(30px); opacity: 0.3; pointer-events: none">
+<sc-for list="{{bars}}" as="a" hint-placeholder-count="12">
+<div style="position: absolute; top: 0; left: {{a.l}}%; width: 7%; height: {{a.h}}%; transform-origin: top; background: {{a.c}}; animation: curtain {{a.t}}s ease-in-out {{a.dl}}s infinite alternate"></div>
+</sc-for>
 </div>
-</section>
-
-<section class="plain terms-sec" id="terms" aria-labelledby="h-terms">
-<div class="wrap">
-  <h2 id="h-terms">Terms</h2>
-  <p>Words such as "emotion" and "dream" appear only as names the code used, with their operational meaning.</p>
-  <dl class="terms">
-    <dt>feel word</dt><dd>The word after "feel" in a model's text.</dd>
-    <dt>sleep-phase text</dt><dd>Text generated from a fixed prompt during a rest period.</dd>
-    <dt>coverage</dt><dd>The share of the canvas recorded as painted at the end of a session.</dd>
-    <dt>timelapse</dt><dd>A session's recorded sequence of canvas frames.</dd>
-    <dt>cursor, hand</dt><dd>The cell where the next mark lands. Chapter 5 calls it the cursor (H in the text grid); chapter 6 calls it the hand.</dd>
-    <dt>shakedown</dt><dd>A short test run of the whole system, to check it works; not research data.</dd>
-    <dt>smoke test</dt><dd>A short check of each model with fixed prompts before the first shakedown.</dd>
-    <dt>constrained decoding</dt><dd>Generating under a grammar that allows only the legend's command strings.</dd>
-    <dt>first-token probabilities</dt><dd>The probabilities a model assigns to each possible first token of its reply.</dd>
-    <dt>total variation distance</dt><dd>Half the summed absolute difference between two probability distributions: 0 when they are identical, 1 when they do not overlap.</dd>
-    <dt>forward model</dt><dd>A model that, given the canvas and an action, predicts the next canvas.</dd>
-    <dt>imagination</dt><dd>Running the forward model on its own predictions instead of the real canvas.</dd>
-    <dt>U-Net</dt><dd>A convolutional network that maps an image to an image of the same size.</dd>
-    <dt>done criteria</dt><dd>The tests on held-out data that end v3 training.</dd>
-  </dl>
+<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 40px 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">INDEPENDENT RESEARCH · SINCE MAY 2025</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.02em">What does a language model make when <span style="color: #34D399">nothing asks it to?</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C7D0E0">Aurora gives small, locally hosted models a world, time, memory and the means to create, with no instruction to do so. Then it watches what they do. Research by Elijah Sylar Camp.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#live" style="background: #34D399; color: #06281C; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 8px">Watch it live</a>
+<a href="#timeline" style="border: 1px solid #3A4A6B; color: #E6EAF2; text-decoration: none; font-weight: 500; font-size: 16px; padding: 13px 22px; border-radius: 8px">How it got here</a>
 </div>
-</section>
-
-<!-- 1 -->
-<section class="chapter" id="c1" aria-labelledby="h-c1" style="--accent:var(--a1)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 1</b> · 2025-05-31 to 2025-07</p>
-  <h2 id="h-c1">A pattern engine</h2>
-  <p class="lede"><strong>What it revealed:</strong> the images were striking, but every visual decision came from hand-written mappings. They showed what the engine could draw, not what any model would choose.</p>
 </div>
-<div class="split">
-<div class="pin">
-  <figure class="wide">
-    <img src="img/v1-pattern-2025-07-05.jpg" width="1360" height="768" loading="lazy" alt="The pattern engine's window: on black, green lattice bands, pink pyramids and gold looping curves surround a cyan grid face with round eyes.">
-    <figcaption><b>The pattern engine's window, 2025-07-05.</b> A screenshot. Selected example: chosen by hand from the screenshots of that month for its density.</figcaption>
-  </figure>
+<div role="img" aria-label="A 3D view of the world. A figure walks from the bedroom to the art studio and out to the plot." style="flex: 1.4 1 480px; min-width: 0; height: 17em; font-size: clamp(13px, 2.25vw, 29px); perspective: 60em; display: flex; align-items: center; justify-content: center">
+<div style="transform-style: preserve-3d; transform: rotateX(58deg)">
+<div style="transform-style: preserve-3d; animation: sway 14s ease-in-out infinite alternate">
+<div style="position: relative; width: 17em; height: 13em; transform-style: preserve-3d">
+<div style="position: absolute; left: 0; top: 0; width: 17em; height: 7em; background-color: #E9EDF5; background-image: linear-gradient(#CBD2E1 1px, transparent 1px), linear-gradient(90deg, #CBD2E1 1px, transparent 1px); background-size: 1em 1em"></div>
+<div style="position: absolute; left: 2em; top: 7em; width: 12em; height: 6em; box-sizing: border-box; background: #10362C; border: 0.08em dashed #34D399"></div>
+<div style="position: absolute; left: 3.3em; top: 6.2em"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.5em; letter-spacing: 0.1em; color: #6B7890">BEDROOM</span></div>
+<div style="position: absolute; left: 10.2em; top: 6.2em"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.5em; letter-spacing: 0.1em; color: #6B7890">ART STUDIO</span></div>
+<div style="position: absolute; left: 11.8em; top: 12.1em"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.5em; letter-spacing: 0.1em; color: #6EE7B7">PLOT</span></div>
+<div style="position: absolute; left: 0; top: 0; width: 17em; height: 1.6em; transform-origin: top; transform: rotateX(90deg); background: #F7F9FC"></div>
+<div style="position: absolute; left: 17em; top: 0; width: 1.6em; height: 7em; transform-origin: left; transform: rotateY(-90deg); background: #D3DAE8"></div>
+<div style="position: absolute; left: 9em; top: 0; width: 1.6em; height: 4.3em; transform-origin: left; transform: rotateY(-90deg); background: rgba(233, 237, 245, 0.6)"></div>
+<div style="position: absolute; left: 9em; top: 5.7em; width: 1.6em; height: 1.3em; transform-origin: left; transform: rotateY(-90deg); background: rgba(233, 237, 245, 0.6)"></div>
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="5">
+<div style="position: absolute; left: {{b.x}}em; top: {{b.y}}em; width: {{b.w}}em; height: {{b.d}}em; transform-style: preserve-3d; translate: 0 0 {{b.zt}}em; background: {{b.top}}">
+<div style="position: absolute; left: 0; top: 100%; width: 100%; height: {{b.h}}em; transform-origin: top; transform: rotateX(-90deg); background: {{b.s}}"></div>
+<div style="position: absolute; left: 0; top: 0; width: {{b.h}}em; height: 100%; transform-origin: left; transform: rotateY(90deg); background: {{b.wst}}"></div>
+<div style="position: absolute; left: 100%; top: 0; width: {{b.h}}em; height: 100%; transform-origin: left; transform: rotateY(90deg); background: {{b.e}}"></div>
+<div style="position: absolute; left: 0; bottom: 100%; width: 100%; height: {{b.h}}em; transform-origin: bottom; transform: rotateX(90deg); background: {{b.n}}"></div>
 </div>
-<div class="text">
-  <p>The first version, called Subconscious AI, was a generative pattern engine. Its earliest dated file says May 31, 2025; the first commits, from 2025-06-03, describe it as built in two weeks. A 12-dimensional state vector, fed by audio input, image files, typed chat and timers, set the parameters of the patterns (fractals, attractors, L-systems and others) drawn around a grid face.</p>
-  <p class="note"><b>Not language-free.</b> This version did load a language model (Llama 2, 7B chat). Its text was mapped by keyword into the state vector, so it shifted the pattern parameters; it never chose strokes.</p>
-  <p>The state vector was named after emotions, and the code had a "sleep cycle". Both were parameters and timers; nothing in the code measured an emotion.</p>
-  <p class="evidence"><b>Evidence.</b> First commits, both 2025-06-03: <code>79cdb65</code> (license) and <code>8c235f7</code> (the code, with the docstring "Date: May 31, 2025" and the language-model loader). Project README of the v1 repository (12-dimensional state vector). Screenshot dated 2025-07-05.</p>
+</sc-for>
+<div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; animation: walk 30s linear infinite">
+<div style="position: absolute; left: -0.5em; top: -0.32em; width: 1em; height: 0.64em; border-radius: 50%; background: rgba(15, 23, 42, 0.28); translate: 0 0 0.02em"></div>
+<sc-for list="{{parts}}" as="b" hint-placeholder-count="7">
+<div style="position: absolute; left: {{b.x}}em; top: {{b.y}}em; width: {{b.w}}em; height: {{b.d}}em; transform-style: preserve-3d; transform-origin: 50% 50%; translate: 0 0 {{b.zt}}em; background: {{b.top}}; animation: {{b.anim}}">
+<div style="position: absolute; left: 0; top: 100%; width: 100%; height: {{b.h}}em; transform-origin: top; transform: rotateX(-90deg); background: {{b.s}}"></div>
+<div style="position: absolute; left: 0; top: 0; width: {{b.h}}em; height: 100%; transform-origin: left; transform: rotateY(90deg); background: {{b.wst}}"></div>
+<div style="position: absolute; left: 100%; top: 0; width: {{b.h}}em; height: 100%; transform-origin: left; transform: rotateY(90deg); background: {{b.e}}"></div>
+<div style="position: absolute; left: 0; bottom: 100%; width: 100%; height: {{b.h}}em; transform-origin: bottom; transform: rotateX(90deg); background: {{b.n}}"></div>
 </div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: relative; overflow: hidden; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540; background: #0A0F1E; padding: 14px 0">
+<div style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3AEC2; white-space: nowrap; animation: marquee 40s linear infinite">
+<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span>bedroom &gt; request a change</span><span style="color: #A78BFA">plot &gt; rest</span><span>bedroom &gt; read my requests</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
+<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span>bedroom &gt; request a change</span><span style="color: #A78BFA">plot &gt; rest</span><span>bedroom &gt; read my requests</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
 </div>
 </div>
 </section>
 
-<!-- 2 -->
-<section class="chapter" id="c2" aria-labelledby="h-c2" style="--accent:var(--a2)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 2</b> · from 2025-07-24</p>
-  <h2 id="h-c2">A language model takes the pen</h2>
-  <p class="lede"><strong>What it revealed:</strong> a language model could drive a pen for months from a text view of the canvas. But the record was files, not a dataset: canvas images and a command history, with no session boundaries and no code version.</p>
+<section id="live" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #38BDF8">COMING NEXT</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Watch it live</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models take turns in the same starting world, and anyone can watch. Pick a model to see the kind of choices it makes. The choice paths shown here are from the beta runs.</p>
 </div>
-<ul class="stats" aria-label="Counts from this chapter"><li><span class="num" data-count="189567">189,567</span><span class="what">entries in the command history</span></li></ul>
-<div class="split">
-<div class="pin">
-  <figure class="canvas">
-    <img src="img/canvas-2025-08-08.png" width="260" height="260" loading="lazy" style="width:min(100%,420px)" alt="Dense canvas of overlapping shapes: red and blue blocks, cyan and pink stars, yellow and green circles, a white glowing disc near the bottom.">
-    <figcaption><b>A canvas from 2025-08-08</b> (130 by 130 cells, 820 steps). Selected example: chosen by hand from the 754 for color variety.</figcaption>
-  </figure>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 480px; min-width: 0; position: relative; aspect-ratio: 16 / 9; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div style="position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #FB7185; animation: auroraPulse 1.6s infinite"></span>PREVIEW
 </div>
-<div class="text">
-  <p>On 2025-07-24 a new program put a language model in charge of the drawing. A local Llama model wrote short movement codes: digits for direction, 4 and 5 to lift and lower the pen, and color words. Each step it received a compressed ASCII (text) view of the canvas. The canvas size was not yet fixed: an August 2025 snapshot records a canvas 130 cells across, and a December snapshot one of 490.</p>
-  <p>From 2025-07-31 each saved canvas carries a state label in its metadata, stored under the name "emotion". It was a label set by the program, not a measurement.</p>
-  <p>What survives from this period is an archive: 754 canvas images saved before the pilot (750 dated from 2025-07-31 to 2026-03-06, and 4 undated), and a command history of 189,567 entries, each the drawing code of one step, from 2025-09-02 to 2026-03-07. Before 2025-08-04 the history kept only the last 1,000 entries.</p>
-  <p class="evidence"><b>Evidence.</b> Commit <code>c0b74c9</code> (2025-07-24, "Add AURORA drawing AI"); <code>f75549b</code> (2025-08-04, history cap removed). Canvas snapshot metadata (canvas size, step count, state word). Archive counts: the snapshot folder and the command-history file, counted 2026-10-27.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #A3AEC2; text-align: center; padding: 24px">[LIVE 3D VIEW OF THE WORLD]</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: #0E1528; border-top: 1px solid #24304D; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2">{{liveName}} · {{liveStatus}} · {{liveNote}}</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="3">
+<button type="button" sc-camel-on-click="{{ m.pick }}" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #E6EAF2; background: {{m.bg}}; border: 1px solid {{m.border}}; border-radius: 10px; padding: 12px 16px; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{m.color}}"></span>{{m.name}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">{{m.status}}</span>
+</button>
+</sc-for>
+<div style="margin-top: 6px; background: #070B16; border: 1px solid #24304D; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">ITS CHOICES</div>
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="4">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #E6EAF2">{{f.line}}</div>
+</sc-for>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- 3 -->
-<section class="chapter" id="c3" aria-labelledby="h-c3" style="--accent:var(--a3)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 3</b> · 2025-12-02 and 2026-02-25</p>
-  <h2 id="h-c3">Taking out the reward signal</h2>
-  <p class="lede"><strong>What it revealed:</strong> once the reward code was gone, there was no comparison condition. Canvases and commands survive from before the removal (80,351 command-history entries), but with no session boundaries or code version and with the canvas size changing, so the removal's effect cannot be measured.</p>
+<section id="how">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">How a step works</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
+<div class="rv" style="flex: 1 1 200px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #38BDF8; border-radius: 6px; padding: 3px 9px; align-self: flex-start">1</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3">It reads a page</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">Plain facts about where it is, and a list of what it can do. Nothing on the page asks a question.</p>
 </div>
-<div class="split">
-<div class="pin">
-  <figure class="canvas">
-    <img src="img/canvas-2025-12-14.png" width="980" height="980" loading="lazy" style="width:min(100%,520px)" alt="A dense lattice of thin red, blue, yellow and green lines crossing at right angles, filling most of a black canvas.">
-    <figcaption><b>A canvas from 2025-12-14</b> (490 by 490 cells), twelve days after the first removal. Selected example: chosen by hand for its structure.</figcaption>
-  </figure>
+<svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5B6B8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="align-self: center; flex: 0 0 20px"><path d="M9 6l6 6-6 6"></path></svg>
+<div class="rv" style="flex: 1 1 200px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #34D399; border-radius: 6px; padding: 3px 9px; align-self: flex-start">2</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3">It picks one thing</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">Write in a journal, paint, compose, move, rest, or request a change to its world in its own words.</p>
 </div>
-<div class="text">
-  <p>The drawing loop had included reinforcement code. On 2025-12-02 the reinforcement calls were switched off, commented out and marked "REINFORCEMENT REMOVED" in the code, and on 2026-02-25 a commit that removed 2,384 lines deleted the remaining reward and skill code together with other code. From then on the system had no reward signal, the condition every later version keeps.</p>
-  <p class="evidence"><b>Evidence.</b> Commits <code>47f4196</code> (2025-12-02, "cleaned up") and <code>9da3b13</code> (2026-02-25, "cleaned version").</p>
+<svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5B6B8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="align-self: center; flex: 0 0 20px"><path d="M9 6l6 6-6 6"></path></svg>
+<div class="rv" style="flex: 1 1 200px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #FBBF24; border-radius: 6px; padding: 3px 9px; align-self: flex-start">3</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3">The world answers</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">The next page shows what happened. Whatever it made stays in the world.</p>
+</div>
+<svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5B6B8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="align-self: center; flex: 0 0 20px"><path d="M9 6l6 6-6 6"></path></svg>
+<div class="rv" style="flex: 1 1 200px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #A78BFA; border-radius: 6px; padding: 3px 9px; align-self: flex-start">4</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3">Night comes</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">It sleeps, dreams, and wakes to a short summary of its own day. Then the steps begin again.</p>
 </div>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 380px; min-width: 0; background: #070B16; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #38BDF8">THE PAGE THE MODEL READS</div>
+<pre style="margin: 0; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E6EAF2">[time: day 1, Tuesday 10:16, free time]
+[place: bedroom, at 7, 3]
+[near: mirror 1 north 1 east; desk 3 south 4 west]
+[can do: write in the journal; read the manual; request a change; rest; go to art studio; go to plot]</pre>
 </div>
-</section>
-
-<!-- 4 -->
-<section class="chapter" id="c4" aria-labelledby="h-c4" style="--accent:var(--a4)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 4</b> · 2026-03-07 to 2026-06-14</p>
-  <h2 id="h-c4">The pilot: many models, one database</h2>
-  <p class="lede"><strong>What it revealed:</strong> a large descriptive dataset, and the design limits that shaped the next protocol. From about 2026-04-10 models saw their own past output in their prompts, the cursor was not drawn in the grid, and 1,391 of the 3,060 sessions record a <span class="term" tabindex="0" aria-describedby="tip-3">coverage<span class="tip" role="tooltip" id="tip-3">The share of the canvas recorded as painted at the end of a session.</span></span> of 0 (for 1,246, the save cleared the canvas before coverage was measured).</p>
+<div style="flex: 1 1 380px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">
+<span>THE CANVAS · 32 BY 16</span>
+<span style="color: #34D399">{{pct}} painted</span>
 </div>
-<ul class="stats" aria-label="Counts from this chapter"><li><span class="num" data-count="3060">3,060</span><span class="what">sessions in the pilot</span></li><li><span class="num" data-count="98335">98,335</span><span class="what">saved thoughts</span></li></ul>
-<div class="split wide-pin">
-<div class="pin">
-  <figure class="wide canvas switcher" data-switch>
-    <div class="sw-panels">
-      <div class="sw-panel on" id="sw-1208"><img src="pilot/figures/session-1208-llama3.png" width="600" height="600" loading="lazy" alt="Black canvas with a vertical white band right of center, overlapping blue round marks and scattered colored marks."><p class="sub">llama3, session 1208, 2026-03-31. Recorded coverage 0%.</p></div>
-      <div class="sw-panel" id="sw-1941"><img src="pilot/figures/session-1941-mistral.png" width="600" height="600" loading="lazy" alt="Black canvas with a large mass of overlapping magenta and purple round marks over much of the left half."><p class="sub">mistral, session 1941, 2026-04-12. Recorded coverage 0%.</p></div>
-      <div class="sw-panel" id="sw-3084"><img src="pilot/figures/session-3084-qwen.png" width="600" height="600" loading="lazy" alt="Black canvas with a vertical white band from the top edge to below the middle, right of center, and a blue area."><p class="sub">qwen, session 3084, 2026-06-04. Recorded coverage 13.3%.</p></div>
-    </div>
-    <div class="sw-thumbs" role="group" aria-label="Pilot canvases" hidden>
-      <button type="button" class="sw-thumb" aria-controls="sw-1208" aria-pressed="true" aria-label="Show llama3, session 1208"><img src="pilot/figures/session-1208-llama3.png" width="600" height="600" alt=""></button>
-      <button type="button" class="sw-thumb" aria-controls="sw-1941" aria-pressed="false" aria-label="Show mistral, session 1941"><img src="pilot/figures/session-1941-mistral.png" width="600" height="600" alt=""></button>
-      <button type="button" class="sw-thumb" aria-controls="sw-3084" aria-pressed="false" aria-label="Show qwen, session 3084"><img src="pilot/figures/session-3084-qwen.png" width="600" height="600" alt=""></button>
-    </div>
-    <figcaption><b>Three pilot canvases, selected by a stated rule.</b> Each is the snapshot a session saved when its painting was finished; they are not a representative sample. Rule: sessions in the window (excluding claude-opus-4.6 and three sessions inserted by hand) whose timelapse belongs to exactly one session, which have exactly one end-of-session snapshot, and whose timelapse's final frame matches that snapshot on at least 99% of pixels; 902 sessions qualified. Session 3084 is a fixed choice; the other two were drawn at random from the 860 qualifying sessions of other models, one per model, with random seed 20261017. Two of the three record a coverage of 0 although their snapshots show marks: the save-before-measure issue described in the <a href="pilot/#limitations">appendix, section 5.4</a>.</figcaption>
-  </figure>
+<div style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="96">
+<div style="aspect-ratio: 1 / 1; border-radius: 2px; background: {{c.bg}}"></div>
+</sc-for>
 </div>
-<div class="text">
-  <p>In March 2026 the system began rotating through many models on a timer, each with its own memory folder, and logging to a MySQL database. Several models were not new: the code already listed eight on 2026-02-25. The database starts on 2026-03-07 and shows models rotating from its first sessions; a rotation list with an interval of 5,400 s and per-model memory folders first appear in committed code on 2026-03-20 (1,800 s from 2026-03-23). These changes did not come before the pilot; they arrived as it began.</p>
-  <p>The pilot ran from 2026-03-07 to 2026-06-14: 3,060 sessions from 26 models (25 run locally, 1 through an API), with 98,335 saved thoughts (pieces of a model's prose that passed a length and phrase filter) and 2,913 <span class="term" tabindex="0" aria-describedby="tip-2">sleep-phase texts<span class="tip" role="tooltip" id="tip-2">Text generated from a fixed prompt during a rest period.</span></span>. A review of the pilot data in October 2026 showed that from about 2026-04-10 each model's top <span class="term" tabindex="0" aria-describedby="tip-1">feel words<span class="tip" role="tooltip" id="tip-1">The word after "feel" in a model's text.</span></span>, titles, reflections and latest sleep-phase text were fed back into its own prompts, so any apparent stable "identity" is confounded. Observations are descriptive only: for example, identical painting titles were shared across models less often than under random reassignment of model labels (78 against 195.8).</p>
-  <p>The full report, with its tables, observations, data-quality list and the SQL behind every number, is now the <a href="pilot/">appendix</a>.</p>
-  <p class="evidence"><b>Evidence.</b> Counts recomputed for this page from a copy of the database (SELECT only): sessions with IDs 14 to 3244, excluding one model label and three hand-inserted sessions (queries in the appendix, A§7.3 and A§7.15). Commits <code>9811757</code> (2026-03-20) and <code>8ed2f58</code> (2026-03-23). Design limits: appendix sections 5.1 to 5.4 and 5.7.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; color: #E6EAF2; min-height: 40px">paint: {{ticker}}</div>
+<div style="font-size: 14px; line-height: 1.5; color: #A3AEC2">How a resident paints: word commands and stamps, one cell at a time, with the result shown back to it as a grid of letters.</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- 5 -->
-<section class="chapter" id="c5" aria-labelledby="h-c5" style="--accent:var(--a5)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 5</b> · 2026-09-20 to 2026-10-26</p>
-  <h2 id="h-c5">Review and rebuild</h2>
-  <p class="lede"><strong>What it revealed:</strong> with every step recorded and replayable, the order of the command list shifted five models' <span class="term" tabindex="0" aria-describedby="tip-6">first-token probabilities<span class="tip" role="tooltip" id="tip-6">The probabilities a model assigns to each possible first token of its reply.</span></span> more than any of six real canvases did. <span class="prelim">Preliminary</span></p>
+<section id="results" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">What two days showed</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+
+<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #34D399">8 to 0</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">
+<div style="display: flex; align-items: center; gap: 4px"><span style="width: 72px">music</span><sc-for list="{{eight}}" as="e" hint-placeholder-count="8"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span></sc-for></div>
+<div style="display: flex; align-items: center; gap: 4px"><span style="width: 72px">drawings</span><sc-for list="{{eight}}" as="e" hint-placeholder-count="8"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span></sc-for></div>
 </div>
-<ul class="stats" aria-label="Counts from this chapter"><li><span class="num" data-count="1547">1,547</span><span class="what">of 1,547 steps ended in a complete command</span></li></ul>
-<div class="split">
-<div class="pin">
-  <figure class="wide" aria-labelledby="cap-replay">
-    <div class="player" id="replay">
-      <div class="views">
-        <div><p class="lab">The canvas before this step (the model is not shown this image)</p><canvas width="400" height="400" role="img" aria-label="Canvas before this step"></canvas></div>
-        <div class="asciiwrap"><p class="lab">What the model read: the text grid in its prompt (H is the cursor)</p><pre class="ascii" aria-hidden="true"></pre><p class="sr" data-out="desc">Text grid, step 86: cursor and painted cells as in the prompt.</p></div>
-      </div>
-      <div class="readout" aria-live="polite">
-        <span>Step <b data-out="step">86 of 86</b></span>
-        <span>Command chosen: <b data-out="cmd">save</b></span>
-        <span>Pen before step: <b data-out="pen">down</b></span>
-      </div>
-      <div class="bar">
-        <button type="button" data-act="prev" aria-label="Previous step">&#8249;</button>
-        <button type="button" data-act="play">Play</button>
-        <button type="button" data-act="next" aria-label="Next step">&#8250;</button>
-        <input type="range" min="0" max="85" value="85" step="1" aria-label="Step" aria-valuetext="Step 86 of 86">
-        <button type="button" data-act="zoom" aria-pressed="false">Zoom on cursor</button>
-      </div>
-      <p data-out="err" hidden>The replay data could not be loaded. View the page through a local web server.</p>
-    </div>
-    <figcaption id="cap-replay"><b>Replay of one rebuild session, step by step.</b> Shakedown 1e, session 900015, phi4-mini, 86 steps, constrained decoding. Chosen as the session of that run with the most visible activity: the most painted cells at any step (155) among its 85 sessions. The frames come from the replay tool (no model); each frame's canvas matched the recorded checksum. The grid is taken from each step's recorded prompt. The model titled the finished canvas <em>"24-Hour Day in the Life of a Screen: Marks on a Blank Canvas"</em>.</figcaption>
-  </figure>
+<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Music pieces to finished drawings in the first 24-hour run. Both tools took a sequence of commands. Notes were letters, and brush moves were digits.</div>
 </div>
-<div class="text">
-  <p>Protocol changes began on a development branch on 2026-09-20. A review of the pilot data and code, completed 2026-10-17, led to a rebuild on a separate research branch from 2026-10-21. The rebuild kept the pilot's world (a 100 by 100 canvas, moves of 3 cells, the same tools and colors, a text grid as the model's view) and made three main changes.</p>
-  <h3>Fingerprints removed</h3>
-  <p>The pilot prompt carried the project's own framing: a preamble, code memories, sleep-phase "insights", goals, and an "I am drawing " anchor that every reply had to continue. The decision log calls these "our fingerprints". The rebuilt prompt describes only the program, the screen and the commands.</p>
-  <h3>Every step recorded and replayable</h3>
-  <p>Each drawing step records the exact prompt, the raw reply and what it did. A replay tool feeds the recorded replies back through the drawing code with no model and checks the canvas after every step. All five test runs ("<span class="term" tabindex="0" aria-describedby="tip-4">shakedowns<span class="tip" role="tooltip" id="tip-4">A short test run of the whole system, to check it works; not research data.</span></span>", 2026-10-23 to 2026-10-25) replayed pixel-identical at the code each was recorded with.</p>
-  <h3>Grammar-constrained decoding over 64 commands</h3>
-  <p>In the pilot, actions were parsed out of free text, so ordinary words could trigger tools. In the rebuild the model generates under a grammar that allows exactly the 64 command strings of the legend (4 directions, pen down and pen up, 15 colors, 13 tools, 28 notes, center and save) and nothing else. In the first run in this mode, all 1,547 of 1,547 steps ended in a complete command.</p>
-  <h3>Preliminary findings</h3>
-  <p>These come from probes and short test runs, not from research sessions. Each gives its n.</p>
-  <ol class="findings">
-    <li>
-      <h4>Vision probe: the order of the command list shifts the first move</h4>
-      <p><span class="prelim">Vision-branch probe</span> Qwen2.5-VL-7B, shown images of a blank canvas rather than the text grid: with the directions listed "up down left right", its first move was up in 47 of 100 replies; listed "right left down up", it was right in 80 of 100. <span class="n">n = 100 per condition, 2026-10-20</span></p>
-    </li>
-    <li>
-      <h4>Text grid: list order shifts first-token probabilities more than real screens do</h4>
-      <p><span class="prelim">Rebuild screen test</span> With the text grid and <span class="term" tabindex="0" aria-describedby="tip-5">constrained decoding<span class="tip" role="tooltip" id="tip-5">Generating under a grammar that allows only the legend's command strings.</span></span>, one alternative order of the command list, on a blank screen, shifted five models' first-token probabilities by a <span class="term" tabindex="0" aria-describedby="tip-7">total variation distance<span class="tip" role="tooltip" id="tip-7">Half the summed absolute difference between two probability distributions: 0 when they are identical, 1 when they do not overlap.</span></span> of 0.24 to 0.55. Six real screens from Shakedown 1e shifted them by 0.04 to 0.21. In 50 sampled commands per condition, the reordering was detectable beyond sampling noise for 4 of 5 models; shifts as small as the real screens' are too small for that test. For llama2, the probability of "up" was 0.256 with "up" listed first and 0.002 with "left" first. <span class="n">13 conditions × 50 generations per model, run twice</span></p>
-    </li>
-    <li>
-      <h4>Mirroring the canvas does not mirror the moves</h4>
-      <p><span class="prelim">Vision-branch probe</span> Qwen2.5-VL-7B, shown images rather than the text grid. On canvases with more marks on the right, 72% of its horizontal moves went right. On the same canvases mirrored, 70% still went right. <span class="n">n = 100 per side (10 screens × 10 seeds), 2026-10-20</span></p>
-    </li>
-    <li>
-      <h4>2 of 4 models titled the canvas as a game</h4>
-      <p>Asked once each to title a busy synthetic canvas, four models answered:</p>
-      <blockquote class="title-q">4x4 Minesweeper Grid</blockquote>
-      <p class="sub">qwen (Qwen2.5, 3B)</p>
-      <blockquote class="title-q">2D Grid Game - "Mark Master" by Unknown Author</blockquote>
-      <p class="sub">phi4-mini</p>
-      <blockquote class="title-q">The Mysterious Marks</blockquote>
-      <p class="sub">qwen2.5-coder-7b</p>
-      <blockquote class="title-q">OPPPPAO</blockquote>
-      <p class="sub">llama2 (letters from the grid). <span class="n">One title request per model, smoke test, 2026-10-22</span></p>
-    </li>
-    <li>
-      <h4>llama2 before and after three changes</h4>
-      <p>In the first shakedown, llama2 copied the grid in 187 of 187 replies (100%) and none of them acted. Before the next shakedown three things changed at once: the grid and its key moved before the command list, the legend gained a last line, and the rule for what counts as acting changed. In that run 52 of 278 replies (18.7%) copied the grid and 116 of 278 (41.7%) acted. Both runs used free-text replies, before constrained decoding. <span class="n">One model, one 10-minute slot per run; Shakedowns 1 and 1b, 2026-10-23 and 2026-10-24</span></p>
-    </li>
-    <li>
-      <h4>No model avoided the walls</h4>
-      <p><span class="prelim">Rebuild screen test</span> With the <span class="term" tabindex="0" aria-describedby="tip-8">cursor<span class="tip" role="tooltip" id="tip-8">The cell where the next mark lands. Chapter 5 calls it the cursor (H in the text grid); chapter 6 calls it the hand.</span></span> against an edge, no model moved into that edge less often than at the center, beyond sampling noise. <span class="n">5 models, 4 edges, 50 generations each</span></p>
-    </li>
-  </ol>
-  <p class="note"><b>Not reported:</b> per-model action proportions. The method that would give them ("choose mode", scoring every command) did not pass its validation check and is not used for results.</p>
-  <p class="evidence"><b>Evidence.</b> Rebuild decision log: <span class="tag">D1</span> (fingerprints), <span class="tag">D44</span> (per-step record), <span class="tag">D107</span> to <span class="tag">D110</span> (constrained decoding; choose mode not used). Commits <code>de08335</code> (2026-10-21, first rebuild commit), <code>70c6540</code> (first code change), <code>3d17f2a</code> and <code>3e0a496</code> (2026-10-25, constrain mode and default), <code>573a0c4</code> (code of Shakedown 1e). Reports: shakedown1, 1b, 1c, 1d and 1e (replay results; 1,547 steps: phi4-mini 825, llama2 722), smoke_report 2026-10-22 (titles), screen_test_report 2026-10-26, <span class="tag">AUR-135</span> stage 2 probe report (command order, mirroring). Tickets <span class="tag">AUR-152</span> (choose mode) and <span class="tag">AUR-154</span>.</p>
+
+<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #A78BFA">20 requests</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center">
+<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">bedroom</span>
+<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">studio</span>
+<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">plot</span>
+<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">kitchen</span>
+<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">bathroom</span>
+<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">living room</span>
 </div>
+<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Filed by the second model in 24 hours. Its first asked for a kitchen and a bathroom, words that appeared on no page it had read. The rooms in violet were built because it asked.</div>
+</div>
+
+<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #FBBF24">67%</div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{strip}}" as="s" hint-placeholder-count="30"><span aria-hidden="true" style="aspect-ratio: 1 / 1; border-radius: 3px; background: {{s.bg}}"></span></sc-for>
+</div>
+<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Share of steps on which earlier developer messages were back on the page. The model returned those sentences in its own requests. Messages now stay for two steps.</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<video muted controls playsinline preload="none" poster="media/world-step-poster.jpg" aria-label="The world in 3D, and how one step works: a page of facts, one pick from a list, and the world's answer." style="display: block; width: 100%; aspect-ratio: 4 / 5; background: #070B16; border: 1px solid #24304D; border-radius: 12px; object-fit: contain"><source src="media/world-step.mp4" type="video/mp4"></video>
+<video muted controls playsinline preload="none" poster="media/world-growing-poster.jpg" aria-label="The world's map growing as the second model's requests were built." style="display: block; width: 100%; aspect-ratio: 4 / 5; background: #070B16; border: 1px solid #24304D; border-radius: 12px; object-fit: contain"><source src="media/world-growing.mp4" type="video/mp4"></video>
 </div>
 </div>
 </section>
 
-<!-- 6 -->
-<section class="chapter" id="c6" aria-labelledby="h-c6" style="--accent:var(--a6)">
-<div class="wrap">
-<div class="head">
-  <p class="when"><b>Chapter 6</b> · from 2026-10-21</p>
-  <h2 id="h-c6">v3: learning what actions do, without language</h2>
-  <p class="lede"><strong>What it revealed so far:</strong> one step ahead, a model trained only on the consequences of random actions got a mean of 9.52 cells wrong per step, against a mean of 31.2 cells that actually changed. Fed its own predictions, it drifts, and in two of four test sequences it first loses track of the <span class="term" tabindex="0" aria-describedby="tip-13">hand<span class="tip" role="tooltip" id="tip-13">The cell where the next mark lands. Chapter 5 calls it the cursor (H in the text grid); chapter 6 calls it the hand.</span></span> around step 20.</p>
+<section id="timeline">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Timeline</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A3AEC2">One question, asked six different ways since May 2025.</p>
 </div>
-<div class="split">
-<div class="pin">
-  <figure class="cmpfig" data-compare>
-    <div class="cmp">
-      <div class="cmp-base" role="img" aria-label="Real canvas at the chosen step"></div>
-      <div class="cmp-top" role="img" aria-label="Predicted canvas at the chosen step"></div>
-      <div class="cmp-handle"></div>
-      <span class="cmp-tag l">Real</span><span class="cmp-tag r" data-cmp-toplabel>Imagined</span>
-      <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare: drag or use arrow keys to move the divider between real and predicted">
-    </div>
-    <div class="cmp-ctl">
-      <label>View <select data-cmp-mode><option value="imag" selected>Imagination, 79 fixed actions</option><option value="onestep">One step ahead, fresh world</option></select></label>
-      <label>Step <select data-cmp-step></select></label>
-    </div>
-    <figcaption><b>Real and predicted at the same step.</b> Drag the divider, or focus it and use the arrow keys. Panels from the run's saved inspection output, the same as in this chapter's figures.</figcaption>
-  </figure>
+<div style="position: relative; border-left: 2px solid #24304D; margin-left: 7px; padding-left: 28px; display: flex; flex-direction: column; gap: 28px">
+<div class="rail" aria-hidden="true" style="position: absolute; left: -2px; top: 0; width: 2px; height: 100%; transform-origin: top; background: #34D399"></div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #A78BFA"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #A78BFA">MAY 2025</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">A pattern engine</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The first version is a generative pattern engine. A language model is loaded, but it only shifts parameters. It does not choose strokes.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #DDD6FE; background: #1B1A3A; border-radius: 6px; padding: 5px 10px">12-dimension state vector</span>
 </div>
-<div class="text">
-  <p>v3 removes language entirely. The plan is an agent that acts in the same canvas world (100 by 100 cells, moves of 3 cells) through 35 numbered actions with no names, a set separate from the rebuild's 64 commands. The part built so far is its <span class="term" tabindex="0" aria-describedby="tip-9">forward model<span class="tip" role="tooltip" id="tip-9">A model that, given the canvas and an action, predicts the next canvas.</span></span>: given the canvas and an action, predict the next canvas. The agent that will use it is not built yet. The model is a small <span class="term" tabindex="0" aria-describedby="tip-10">U-Net<span class="tip" role="tooltip" id="tip-10">A convolutional network that maps an image to an image of the same size.</span></span> (1.35M parameters) trained on 1,000,000 transitions from "babbling", sticky random moves that cover the canvas, with 50,000 held out.</p>
-  <p>Training stopped itself at iteration 40,000, after 2 h 11 min, when the <span class="term" tabindex="0" aria-describedby="tip-11">done criteria<span class="tip" role="tooltip" id="tip-11">The tests on held-out data that end v3 training.</span></span> held at two evaluations in a row. Before that the criteria were met and then missed again twice; every miss was on the hand's position.</p>
-  <p>One step ahead, on a fresh world it had not seen, it placed the hand and the pen, color and tool state correctly at all 300 of 300 steps, and got a mean of 9.52 of 10,000 cells wrong per step (worst step: 124), while a mean of 31.2 cells changed per step.</p>
-  <figure class="wide">
-    <img class="anim" src="img/v3-predicted-vs-real-still.png" data-anim="img/v3-predicted-vs-real.gif" data-still="img/v3-predicted-vs-real-still.png" width="610" height="222" loading="lazy" style="width:min(100%,732px);image-rendering:pixelated" alt="Three panels: the real canvas, the model's one-step prediction, and their difference magnified four times. The real and predicted panels look the same; the difference panel is almost all black.">
-    <button type="button" class="animbtn" hidden>Pause animation</button>
-    <figcaption><b>One step ahead: real, predicted, difference (×4).</b> The odd steps 1 to 299 of a 300-step run on a fresh world, at iteration 40,000; when paused or with reduced motion, step 299. From the run's saved inspection output; not rerun for this page.</figcaption>
-  </figure>
-  <p><span class="term" tabindex="0" aria-describedby="tip-12">Imagination<span class="tip" role="tooltip" id="tip-12">Running the forward model on its own predictions instead of the real canvas.</span></span> is harder. Given 79 fixed actions from a blank canvas and fed only its own predictions, the model got 19 cells wrong after step 1, 220 after step 20 and 678 after step 40, and 1,135 by the end. It first misplaced the hand at step 19. The pen, color and tool state were never wrong. Over three random 200-step sequences, it ended with 1,259, 582 and 1,372 cells wrong; it lost the hand at step 20 in one and kept it throughout in the other two.</p>
-  <figure class="wide">
-    <img src="img/v3-imagination-vs-real.png" width="1856" height="672" loading="lazy" alt="Grid of panels at steps 0 to 79: the real canvas builds a red, white and cyan figure; the imagined canvas keeps the early white stroke and the cyan stroke but omits the red ones; the difference panels show the missing red strokes.">
-    <figcaption><b>Imagination against reality, 79 fixed actions.</b> Each group: real, imagined, difference (×4). The imagined canvas keeps the early strokes and the latest one but loses the strokes made while it had lost the hand.</figcaption>
-  </figure>
-  <p class="note"><b>Since then.</b> A run that gives the model the hand's position directly is complete. Its results are not reported here.</p>
-  <p class="evidence"><b>Evidence.</b> v3 repository: <code>bfeee3d</code> (2026-10-21, the world), <code>96e0f59</code> (2026-10-21, babbling and dataset), <code>6259bb5</code> (2026-10-26, criteria met at 40,000). Design document (setup, model size, data). Step 2b report, section 7 (training stop). Saved inspection output (one-step and imagination numbers, criteria history). The figures are the run's own.</p>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #38BDF8"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #38BDF8">JUL 2025</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">A language model takes the pen</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The model now chooses each drawing command itself, from a text view of the canvas.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">189,567 commands recorded</span>
 </div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #FB7185"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #FB7185">DEC 2025 TO FEB 2026</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The reward signal comes out</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Reinforcement is switched off, then removed from the code. From here on, nothing scores what the model makes.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FECDD3; background: #33141C; border-radius: 6px; padding: 5px 10px">REINFORCEMENT REMOVED</span>
+</div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #FBBF24"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #FBBF24">MAR TO JUN 2026</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Many models, one database</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">26 models take turns at the same canvas, and every session lands in one record.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FDE68A; background: #2E2410; border-radius: 6px; padding: 5px 10px">3,060 sessions · 98,335 saved thoughts</span>
+</div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #38BDF8"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #38BDF8">OCT 2026</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Review and rebuild</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The system is rebuilt for clean measurement: commands enforced by a grammar, and every step replayable.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">64 commands · 1,547 of 1,547 steps complete</span>
+</div>
+
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px; background: #0F2A24; border: 1px solid #34D399; border-radius: 14px; padding: 20px 24px">
+<span aria-hidden="true" style="position: absolute; left: -39px; top: 22px; width: 20px; height: 20px; border-radius: 50%; background: #34D399"></span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">NOV 2026 TO TODAY</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #06281C; background: #34D399; border-radius: 999px; padding: 3px 10px">NOW</span>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.25">A world instead of a canvas</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6EAF2; max-width: 720px">The model gets a bedroom, an art studio and an empty plot, with a journal, a canvas, a synth board and a way to request changes. The page states facts and never asks.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">[can do: write in the journal; make art; request a change]</span>
+</div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #34D399"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">NOV 29 TO DEC 1, 2026</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Two 24-hour beta runs</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Two models each spend a day in the world. The runs are used to find and remove what the environment itself was contributing.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">Llama 2 7B · Kimi-VL-A3B · 6,330 steps</span>
+</div>
+
+<div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px dashed #A3AEC2"></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #A3AEC2">NEXT</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Evaluation, then the live watch</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three model families on a frozen version of the world, first without and then with a visible measure of novelty, each compared against a random policy. Then three models rotating live on this site.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C7D0E0; background: #1B2540; border-radius: 6px; padding: 5px 10px">novelty off, then novelty on</span>
+</div>
+
 </div>
 </div>
 </section>
 
-<!-- side -->
-<section class="plain" id="side" aria-labelledby="h-side">
-<div class="wrap">
-  <h2 id="h-side">Side branches</h2>
-  <p><b>Vision experiments (2026-10-16 to 2026-10-20).</b> A development branch replaced the text grid with pictures of the canvas before and after the last step, froze a protocol for paired sessions with one vision-language model (2026-10-17) and added a second model (2026-10-18). Its probes produced the command-order and mirroring results in chapter 5. Evidence: commits <code>20f71d4</code>, <code>d91992c</code>, <code>ed4128e</code>; <span class="tag">AUR-135</span>.</p>
-  <p><b>A light wall (2026-09-26 to 2026-10-22, archived).</b> An earlier project also called v3 drove a simulated wall of 48 by 24 lights. A model drove it in an earlier program mode (first live session 2026-10-09); from 2026-10-16 it moved to the pilot's movement codes, and it was archived without running a model in that mode. Evidence: its repository, <code>eacee51</code> to <code>2623e62</code>.</p>
+<section id="about" style="border-top: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 32px 56px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 36px; line-height: 1.2; letter-spacing: -0.01em">Elijah Sylar Camp</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2">Software engineer with a B.A. in Computer Science and seven years of earlier work in applied behavior analysis. Aurora brings that training to language models: single-subject designs, baselines, and behavior measured against chance.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px">
+<a href="https://github.com/elijahsylar" style="padding: 12px 0">GitHub: elijahsylar</a>
+<span style="padding: 12px 0; color: #A3AEC2">LinkedIn: [YOUR LINKEDIN URL]</span>
+<span style="padding: 12px 0; color: #A3AEC2">Contact: [YOUR CONTACT EMAIL]</span>
+</div>
 </div>
 </section>
 
-<section class="plain" id="method" aria-labelledby="h-method">
-<div class="wrap">
-  <h2 id="h-method">How to read the evidence</h2>
-  <p>Commit identifiers refer to the project's private repositories. "D" numbers are entries in the rebuild's decision log. AUR numbers are tickets. Reports are named by run and date. Database counts were recomputed for this page with read-only queries on a copy of the database. The code and the data are private and available on request for review; the pilot's SQL is published with the <a href="pilot/">appendix</a> (<a href="pilot/queries.sql">queries.sql</a>).</p>
-  <p>Hand-picked images are labeled "selected example". The pilot canvases follow a stated selection rule. The replay session was chosen by a stated criterion.</p>
-</div>
-</section>
+<footer style="border-top: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 24px 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A3AEC2">Aurora · Elijah Sylar Camp · 2025 to 2026</div>
+</footer>
 
-<section class="plain" id="researcher" aria-labelledby="h-res">
-<div class="wrap">
-  <h2 id="h-res">Researcher</h2>
-  <p>Elijah Sylar Camp. B.A. Computer Science, University of Colorado Denver (2026). Seven years as a Registered Behavior Technician. Software engineer.</p>
-  <p>Behavior-analytic observation methods shaped the current design, which relies on the model perceiving the consequences of its own actions rather than on a reward signal. This is a design rationale, not a finding.</p>
-  <p>Contact: <a href="https://www.linkedin.com/in/elijah-camp-106708282" rel="noopener">LinkedIn</a></p>
 </div>
-</section>
-</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:5200}}">
+const COL = { G: '#34D399', B: '#38BDF8', Y: '#FBBF24', R: '#FB7185', K: '#64748B' };
+const NAMES = { G: 'green', B: 'blue', Y: 'yellow', R: 'red', K: 'black' };
+const STAMPS = {
+  star: ['X.X.X', '.XXX.', 'XXXXX', '.XXX.', 'X.X.X'],
+  flower: ['XX.XX', 'XX.XX', '..X..', 'XX.XX', 'XX.XX'],
+  cross: ['..X..', '..X..', 'XXXXX', '..X..', '..X..']
+};
+const MODELS = [
+  { name: 'Llama 2 7B', status: 'on air', note: 'named itself Echo in beta', color: '#34D399', feed: ['bedroom > mirror > mirror name', 'art studio > make music > play notes', 'bedroom > write in the journal', 'art studio > make art > paint', 'bedroom > request a change'] },
+  { name: 'Kimi-VL-A3B', status: 'up next', note: 'named itself Rar in beta', color: '#38BDF8', feed: ['bedroom > mirror > mirror name', 'bedroom > request a change', 'art studio > make music', 'kitchen > go to bedroom', 'bedroom > write in the journal'] },
+  { name: '[THIRD MODEL]', status: 'resting', note: 'not chosen yet', color: '#A78BFA', feed: ['waiting for its first run'] }
+];
+function box(x, y, w, d, h, z0, c1, c2, c3, anim) {
+  return { x: x, y: y, w: w, d: d, h: h, zt: z0 + h, top: c1, s: c2, wst: c3, e: c2, n: c3, anim: anim || 'none' };
+}
+const SA = 'swingA 0.42s ease-in-out infinite alternate';
+const SB = 'swingB 0.42s ease-in-out infinite alternate';
+const BOXES = [
+  box(0.5, 0.6, 2, 4, 0.45, 0, '#C7D2FE', '#A5B4FC', '#818CF8'),
+  box(0.5, 5.4, 2.6, 1.1, 0.75, 0, '#FDE68A', '#FBBF24', '#D99A0B'),
+  box(5.4, 0.15, 1.6, 0.2, 1.9, 0, '#BAE6FD', '#7DD3FC', '#38BDF8'),
+  box(12.2, 0.9, 1.6, 0.25, 2, 0, '#FCA5A5', '#FB7185', '#E11D48'),
+  box(14.6, 4.3, 1.9, 0.9, 0.65, 0, '#DDD6FE', '#A78BFA', '#7C3AED')
+];
+const PARTS = [
+  box(-0.26, -0.11, 0.22, 0.22, 0.75, 0, '#475569', '#334155', '#1E293B', SA),
+  box(0.04, -0.11, 0.22, 0.22, 0.75, 0, '#475569', '#334155', '#1E293B', SB),
+  box(-0.3, -0.15, 0.6, 0.3, 0.8, 0.75, '#FCD34D', '#FBBF24', '#D99A0B'),
+  box(-0.5, -0.1, 0.18, 0.2, 0.72, 0.78, '#FCD34D', '#FBBF24', '#D99A0B', SB),
+  box(0.32, -0.1, 0.18, 0.2, 0.72, 0.78, '#FCD34D', '#FBBF24', '#D99A0B', SA),
+  box(-0.21, -0.2, 0.42, 0.4, 0.42, 1.58, '#F5DEC3', '#EBCDA8', '#D4B48C'),
+  box(-0.23, -0.22, 0.46, 0.44, 0.14, 2, '#1F2937', '#111827', '#0B1220')
+];
+const BARS = [];
+for (let i = 0; i < 14; i += 1) {
+  BARS.push({ l: i * 7.2 - 2, h: 35 + ((i * 37) % 50), c: ['#34D399', '#38BDF8', '#A78BFA'][i % 3], t: 5 + (i % 4), dl: -(i * 0.6) });
+}
+const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];
+const STRIP = [];
+for (let i = 0; i < 30; i += 1) { STRIP.push({ bg: i < 20 ? '#FBBF24' : '#24304D' }); }
+class Component extends DCLogic {
+  state = { live: 0, tick: 0 };
+  componentDidMount() {
+    this.reset();
+    this.timer = setInterval(() => this.step(), 150);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  reset() {
+    this.cells = new Array(512).fill('');
+    this.cx = 16; this.cy = 8; this.color = 'G'; this.dir = null;
+    this.log = []; this.n = 0; this.seed = 7;
+  }
+  rnd() {
+    this.seed = (this.seed * 1103515245 + 12345) % 2147483648;
+    return this.seed / 2147483648;
+  }
+  paint(x, y) {
+    if (x >= 0 && x < 32 && y >= 0 && y < 16) { this.cells[y * 32 + x] = this.color; }
+  }
+  step() {
+    if (!this.cells) { return; }
+    this.n += 1;
+    let cmd;
+    if (this.n > 420) {
+      this.reset();
+      cmd = 'clear the canvas';
+    } else {
+      const r = this.rnd();
+      if (r < 0.06) {
+        this.color = ['G', 'B', 'Y', 'R', 'K'][Math.floor(this.rnd() * 5)];
+        cmd = 'color ' + NAMES[this.color];
+      } else if (r < 0.13) {
+        cmd = ['star', 'flower', 'cross'][Math.floor(this.rnd() * 3)];
+        const rows = STAMPS[cmd];
+        for (let j = 0; j < 5; j += 1) {
+          for (let i = 0; i < 5; i += 1) {
+            if (rows[j][i] === 'X') { this.paint(this.cx + i - 2, this.cy + j - 2); }
+          }
+        }
+      } else {
+        if (!this.dir || this.rnd() < 0.3) {
+          this.dir = ['up', 'down', 'left', 'right'][Math.floor(this.rnd() * 4)];
+        }
+        const d = this.dir;
+        const nx = this.cx + (d === 'right' ? 1 : 0) - (d === 'left' ? 1 : 0);
+        const ny = this.cy + (d === 'down' ? 1 : 0) - (d === 'up' ? 1 : 0);
+        if (nx < 0 || nx > 31 || ny < 0 || ny > 15) {
+          this.dir = null;
+        } else {
+          this.cx = nx; this.cy = ny; this.paint(nx, ny);
+        }
+        cmd = d;
+      }
+    }
+    this.log.push(cmd);
+    if (this.log.length > 7) { this.log.shift(); }
+    this.setState({ tick: this.state.tick + 1 });
+  }
+  renderVals() {
+    const src = this.cells || new Array(512).fill('');
+    const cur = this.cells ? this.cy * 32 + this.cx : -1;
+    let painted = 0;
+    const cells = src.map((v, i) => {
+      if (v) { painted += 1; }
+      return { bg: i === cur ? '#FFFFFF' : (COL[v] || '#162036') };
+    });
+    const live = this.state.live;
+    const models = MODELS.map((m, i) => ({
+      name: m.name,
+      status: m.status,
+      color: m.color,
+      bg: i === live ? '#16223D' : '#111A30',
+      border: i === live ? m.color : '#24304D',
+      pick: () => this.setState({ live: i })
+    }));
+    return {
+      cells: cells,
+      pct: Math.round(painted * 100 / 512) + '%',
+      ticker: (this.log || []).join(' '),
+      models: models,
+      liveName: MODELS[live].name,
+      liveStatus: MODELS[live].status,
+      liveNote: MODELS[live].note,
+      feed: MODELS[live].feed.map((line) => ({ line: line })),
+      eight: EIGHT,
+      strip: STRIP,
+      boxes: BOXES,
+      parts: PARTS,
+      bars: BARS
+    };
+  }
+}
+</script>
 
-<footer><div class="wrap"><p><a href="pilot/">Pilot report</a>.</p></div></footer>
-<script src="motion.js"></script>
-</body>
-</html>
+
+</body></html>
