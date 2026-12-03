@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-02",
+  "status": "Begins soon",
+  "runs_total": 9,
+  "world_days_total": 27,
+  "models": [
+    {"name": "Llama 2 7B", "runs_finished": 0, "world_days": 0, "steps": 0, "unique_creations": 0},
+    {"name": "Kimi-VL-A3B", "runs_finished": 0, "world_days": 0, "steps": 0, "unique_creations": 0},
+    {"name": "Phi-4-mini", "runs_finished": 0, "world_days": 0, "steps": 0, "unique_creations": 0}
+  ]
+}

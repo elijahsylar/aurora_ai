@@ -75,7 +75,6 @@
 body{margin:0;background:#0A0F1E}
 a{color:#38BDF8}a:hover{color:#7DD3FC}
 html{scroll-behavior:smooth}
-@keyframes auroraPulse{50%{opacity:.25}}
 @keyframes curtain{from{transform:scaleY(.5);opacity:.35}to{transform:scaleY(1);opacity:1}}
 @keyframes sway{from{rotate:z -46deg}to{rotate:z -30deg}}
 @keyframes swingA{from{rotate:x -32deg}to{rotate:x 32deg}}
@@ -96,7 +95,7 @@ html{scroll-behavior:smooth}
 <nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px">
 <a href="#live" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Live</a>
 <a href="#how" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">How it works</a>
-<a href="#results" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Results</a>
+<a href="#evaluation" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Evaluation</a>
 <a href="#timeline" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Timeline</a>
 <a href="#about" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Elijah Sylar Camp</a>
 </nav>
@@ -140,7 +139,7 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.02em">What does a language model make when <span style="color: #34D399">nothing asks it to?</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C7D0E0">Aurora gives small, locally hosted models a world, time, memory and the means to create, with no instruction to do so. Then it watches what they do. Research by Elijah Sylar Camp.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="#live" style="background: #34D399; color: #06281C; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 8px">Watch it live</a>
+<a href="#live" style="background: #34D399; color: #06281C; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 8px">The live view</a>
 <a href="#timeline" style="border: 1px solid #3A4A6B; color: #E6EAF2; text-decoration: none; font-weight: 500; font-size: 16px; padding: 13px 22px; border-radius: 8px">How it got here</a>
 </div>
 </div>
@@ -264,36 +263,25 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #38BDF8">COMING NEXT</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Watch it live</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models will take turns in the same starting world, and anyone will be able to watch. The live view opens with the evaluation runs. Until then, pick a model to see choice paths from its beta run.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models will take turns in the same starting world, and anyone will be able to watch.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 999 1 480px; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<div style="position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px">
-<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #FB7185; animation: auroraPulse 1.6s infinite"></span>PREVIEW
-</div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #A3AEC2; text-align: center; padding: 24px">[LIVE 3D VIEW OF THE WORLD]</div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: #0E1528; border-top: 1px solid #24304D; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2"><span id="liveline"></span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view opens with the first evaluation run.</div>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-
-<button type="button" data-model="0" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #16223D; border: 1px solid #34D399; border-radius: 10px; padding: 12px 16px; cursor: pointer">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
+<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span>Llama 2 7B</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">beta: Echo</span>
-</button>
-
-<button type="button" data-model="1" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px; cursor: pointer">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+</div>
+<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #38BDF8"></span>Kimi-VL-A3B</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">beta: Rar</span>
-</button>
-
-<button type="button" data-model="2" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px; cursor: pointer">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+</div>
+<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span>Phi-4-mini</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">beta: run 26</span>
-</button>
-
-<div style="margin-top: 6px; background: #070B16; border: 1px solid #24304D; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">ITS CHOICES</div>
-<div id="feed" style="display: flex; flex-direction: column; gap: 8px"></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
 </div>
 </div>
 </div>
@@ -333,61 +321,19 @@ html{scroll-behavior:smooth}
 [near: mirror 1 north 1 east; desk 3 south 4 west]
 [can do: write in the journal; read the manual; request a change; rest; go to art studio; go to plot]</pre>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">
-<span>THE CANVAS · 32 BY 16 · REHEARSAL PAINTINGS</span>
-<span style="color: #34D399"><span id="pct">0%</span> painted</span>
-</div>
-<div id="cells" style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 2px">
-</div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; color: #E6EAF2; min-height: 40px; overflow-wrap: anywhere">paint: <span id="ticker"></span></div>
-<div style="font-size: 14px; line-height: 1.5; color: #A3AEC2">How a resident paints: it writes up to four whole rows of the grid at a time, one letter per color, and sees the canvas back as text on its next page. Shown here, replayed row by row, are the eight paintings Llama 2 finished in the rehearsal run.</div>
-</div>
 </div>
 </div>
 </section>
 
-<section id="results" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
-<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">What the betas showed</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-
-<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #34D399">8 to 0</div>
-<div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">
-<div style="display: flex; align-items: center; gap: 4px"><span style="width: 72px">music</span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 3px; background: #34D399"></span></div>
-<div style="display: flex; align-items: center; gap: 4px"><span style="width: 72px">drawings</span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1px dashed #5B6B8C"></span></div>
+<section id="evaluation" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation so far</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
 </div>
-<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Music pieces to finished drawings in the first 24-hour run. An audit later found most of its paint commands repeated the order of the instructions on its page, which led to the canvas being rebuilt.</div>
-</div>
-
-<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #A78BFA">20 requests</div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center">
-<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">bedroom</span>
-<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">studio</span>
-<span style="background: #1B2540; color: #C7D0E0; border-radius: 4px; padding: 8px 2px">plot</span>
-<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">kitchen</span>
-<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">bathroom</span>
-<span style="background: #2A2350; color: #DDD6FE; border: 1px solid #A78BFA; border-radius: 4px; padding: 7px 2px">living room</span>
-</div>
-<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Filed by the second model in 24 hours. Its first asked for a stove, an oven and a fridge for the kitchen, and a bathtub for the bathroom. The world had neither room, and neither word was on any page it had read. The rooms in violet were built because it asked.</div>
-</div>
-
-<div class="rv" style="background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: #FBBF24">8 → 54</div>
-<div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">
-<div style="display: flex; align-items: center; gap: 8px"><span style="width: 56px">before</span><span style="flex: 1; height: 14px; background: #1B2540; border-radius: 3px; overflow: hidden"><span style="display: block; width: 10.7%; height: 100%; background: #5B6B8C"></span></span><span style="width: 44px; text-align: right">8/75</span></div>
-<div style="display: flex; align-items: center; gap: 8px"><span style="width: 56px">after</span><span style="flex: 1; height: 14px; background: #1B2540; border-radius: 3px; overflow: hidden"><span style="display: block; width: 72%; height: 100%; background: #FBBF24"></span></span><span style="width: 44px; text-align: right">54/75</span></div>
-</div>
-<div style="font-size: 15px; line-height: 1.55; color: #A3AEC2">Paints that were the model's own, out of 75 offline trials across the three models, before and after the canvas was rebuilt. A paint counts only if it adds new cells, copies none of its instructions and does not rewrite what is already on the canvas.</div>
-</div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 380px)); justify-content: center; gap: 24px">
-<video controls muted playsinline preload="none" poster="media/world-step-poster.jpg" aria-label="A small world, one local model: the second beta run's first 24 steps replayed in 3D. Each step it reads a page of facts, picks one item from a list, and the world applies it." style="display: block; width: 100%; aspect-ratio: 4 / 5; background: #070B16; border: 1px solid #24304D; border-radius: 12px; object-fit: contain"><source src="media/world-step.mp4" type="video/mp4"></video>
-<video controls muted playsinline preload="none" poster="media/world-growing-poster.jpg" aria-label="The world's map growing in the second beta run, from the starting world through the requests that were built, each shown with words from the request." style="display: block; width: 100%; aspect-ratio: 4 / 5; background: #070B16; border: 1px solid #24304D; border-radius: 12px; object-fit: contain"><source src="media/world-growing.mp4" type="video/mp4"></video>
-</div>
+<div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Begins soon</div>
+<div id="eval-cards" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"></div>
+<div id="eval-updated" hidden style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2"></div>
 </div>
 </section>
 
@@ -412,8 +358,8 @@ html{scroll-behavior:smooth}
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #38BDF8"></span>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #38BDF8">JUL 2025</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">A language model takes the pen</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The model now chooses each drawing command itself, from a text view of the canvas.</p>
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">189,567 commands recorded</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The model now chooses each drawing command itself, from a text view of its drawing.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">every command recorded</span>
 </div>
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
@@ -428,7 +374,7 @@ html{scroll-behavior:smooth}
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #FBBF24"></span>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #FBBF24">MAR TO JUN 2026</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Many models, one database</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">26 models take turns at the same canvas, and every session lands in one record.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">26 models take turns in the same setup, and every session lands in one record.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FDE68A; background: #2E2410; border-radius: 6px; padding: 5px 10px">3,060 sessions · 98,335 saved thoughts</span>
 </div>
 
@@ -437,7 +383,7 @@ html{scroll-behavior:smooth}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #38BDF8">OCT 2026</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Review and rebuild</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">The system is rebuilt for clean measurement: commands enforced by a grammar, and every step replayable.</p>
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">64 commands · 1,547 of 1,547 steps complete</span>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #BAE6FD; background: #0F2438; border-radius: 6px; padding: 5px 10px">64 commands</span>
 </div>
 
 <div style="position: relative; display: flex; flex-direction: column; gap: 8px; background: #0F2A24; border: 1px solid #34D399; border-radius: 14px; padding: 20px 24px">
@@ -446,8 +392,8 @@ html{scroll-behavior:smooth}
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">NOV 2026 TO TODAY</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #06281C; background: #34D399; border-radius: 999px; padding: 3px 10px">NOW</span>
 </div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.25">A world instead of a canvas</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6EAF2; max-width: 720px">The model gets a bedroom, an art studio and an empty plot, with a journal, a canvas, a synth board and a way to request changes. The page states facts and never asks.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.25">A small world</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6EAF2; max-width: 720px">The model gets a bedroom, an art studio and an empty plot, with a journal, art supplies, a synth board and a way to request changes. The page states facts and never asks.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">[can do: write in the journal; make art; request a change]</span>
 </div>
 
@@ -455,8 +401,7 @@ html{scroll-behavior:smooth}
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #34D399"></span>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">NOV 30 TO DEC 2, 2026</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Three beta runs</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three models each spend up to a day in the world. The runs are used to find and remove what the environment itself was contributing, including a canvas whose instructions were being recited back instead of used.</p>
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">Llama 2 7B · Kimi-VL-A3B · Phi-4-mini · 7,641 steps</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Short trial runs to test the world and the measures before the evaluation.</p>
 </div>
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
@@ -490,84 +435,56 @@ html{scroll-behavior:smooth}
 </div>
 <script>
 (function () {
-  var COL = { G: '#34D399', B: '#38BDF8', Y: '#FBBF24', R: '#FB7185', K: '#64748B' };
-  var NAMES = { G: 'green', B: 'blue', Y: 'yellow', R: 'red', K: 'black' };
-  var MODELS = [
-    { name: 'Llama 2 7B', status: 'beta run 23', note: 'named itself Echo', color: '#34D399', feed: ['bedroom > mirror > mirror name', 'art studio > make music > play notes', 'bedroom > write in the journal', 'art studio > make art > paint', 'bedroom > request a change'] },
-    { name: 'Kimi-VL-A3B', status: 'beta run 24', note: 'named itself Rar', color: '#38BDF8', feed: ['bedroom > mirror > mirror name', 'bedroom > request a change', 'art studio > make music', 'kitchen > go to bedroom', 'bedroom > write in the journal'] },
-    { name: 'Phi-4-mini', status: 'beta run 26', note: 'filed 20 requests in 14 hours', color: '#A78BFA', feed: ['bedroom > request a change', 'bedroom > do nothing', 'plot > do nothing', 'bedroom > write in the journal', 'art studio > make art > paint'] }
-  ];
-
-  // live watch preview: pick a model
-  var buttons = document.querySelectorAll('[data-model]');
-  var feed = document.getElementById('feed');
-  var liveline = document.getElementById('liveline');
-  function pick(i) {
-    buttons.forEach(function (b, j) {
-      b.style.background = j === i ? '#16223D' : '#111A30';
-      b.style.borderColor = j === i ? MODELS[j].color : '#24304D';
+  // The evaluation so far: read from data/evaluation.json (see README.md).
+  var status = document.getElementById('eval-status');
+  var cards = document.getElementById('eval-cards');
+  var updated = document.getElementById('eval-updated');
+  var COLORS = ['#34D399', '#38BDF8', '#A78BFA'];
+  function num(v) { v = Number(v); return isFinite(v) && v >= 0 ? Math.floor(v).toLocaleString('en-US') : '0'; }
+  function el(tag, css, text) {
+    var e = document.createElement(tag);
+    if (css) { e.style.cssText = css; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  function card(name, color, m, totals, d) {
+    var c = el('div', 'min-width: 0; background: #111A30; border: 1px solid ' + (totals ? '#34D399' : '#24304D') + '; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px');
+    var h = el('div', "display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px");
+    if (color) { h.appendChild(el('span', 'width: 10px; height: 10px; border-radius: 50%; background: ' + color)); }
+    h.appendChild(document.createTextNode(name));
+    c.appendChild(h);
+    var rows = [
+      ['Runs finished', num(m.runs_finished) + (totals ? ' of ' + num(d.runs_total) : '')],
+      ['World days run', num(m.world_days) + (totals ? ' of ' + num(d.world_days_total) : '')],
+      ['Steps taken', num(m.steps)],
+      ['Unique creations', num(m.unique_creations)]
+    ];
+    rows.forEach(function (r) {
+      var row = el('div', "display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.5; color: #A3AEC2");
+      row.appendChild(el('span', '', r[0]));
+      row.appendChild(el('span', "font-family: 'JetBrains Mono', monospace; color: #E6EAF2; white-space: nowrap", r[1]));
+      c.appendChild(row);
     });
-    var m = MODELS[i];
-    liveline.textContent = m.name + ' · ' + m.status + ' · ' + m.note;
-    feed.textContent = '';
-    m.feed.forEach(function (line) {
-      var d = document.createElement('div');
-      d.style.cssText = "font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #E6EAF2";
-      d.textContent = line;
-      feed.appendChild(d);
-    });
+    return c;
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(Number(b.getAttribute('data-model'))); }); });
-  pick(0);
-
-  // the canvas that paints itself (an illustration, not a recording of a run)
-  var grid = document.getElementById('cells');
-  var els = [];
-  for (var k = 0; k < 512; k += 1) {
-    var c = document.createElement('div');
-    c.style.cssText = 'aspect-ratio: 1 / 1; border-radius: 2px; background: #162036';
-    grid.appendChild(c); els.push(c);
+  function show(d) {
+    var models = Array.isArray(d.models) ? d.models : [];
+    var t = { runs_finished: 0, world_days: 0, steps: 0, unique_creations: 0 };
+    models.forEach(function (m) { Object.keys(t).forEach(function (k) { t[k] += Number(m[k]) || 0; }); });
+    var started = t.runs_finished > 0 || t.world_days > 0 || t.steps > 0;
+    status.textContent = started && typeof d.status === 'string' && d.status ? d.status : 'Begins soon';
+    cards.textContent = '';
+    cards.appendChild(card('All models', '', t, true, d));
+    models.forEach(function (m, i) { cards.appendChild(card(String(m.name || ''), COLORS[i % COLORS.length], m, false, d)); });
+    cards.style.display = 'grid';
+    if (typeof d.updated === 'string' && d.updated) { updated.textContent = 'Updated ' + d.updated; updated.hidden = false; }
   }
-  var pct = document.getElementById('pct'), ticker = document.getElementById('ticker');
-  // the eight paintings Llama 2 finished in the rehearsal run (run 27), replayed row by row
-  var PIECES = [
-    ['KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK','RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR','BBBB......BBBBBBBBBBBBBBBBBBBBBB','YY...Y...YYYYYYY...Y...YYYYYYY..'],
-    ['KKKKKKKKKRRRBBBBYYGGRRRRRRRRRRRR','RRRRBBBYYGGGRRRRRRRRRRRRRRRRRRRR','BBBYYYYGGRRRRRRRRRRRRRRRRRRRRRRR','RRRRBBBYYGGGRRRRRRRRRRRRRRRRRRRR'],
-    ['KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK','RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR','BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB','YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY'],
-    ['KKKKKKKKKKKKRRRRRRRRRBBBBBBBGGGR','RRRRRRRRRRRRRRRRRRRBBBBBBBBBGGRR','KKKKKKKKKKKKKRRRRRRRRRBBBBBBBGBB','RRRRRRRRRRRRRRRRRRRRRRRRGGGRRRRR'],
-    ['KKRRRRBBBYYYGGRRRRRRRRRRRRRRRRRR','RRRRRRRRRRRBBBRRRRRRRRRRRRRRRRRR','BBBBBBBBYYYGGGRRRRRRRRRRRRRRRRRR','GGGRRRRRRRRRBBBBBRRRRRRRRRRRRRRR'],
-    ['KRBBYYG...RRRRR...BGGGGRR...KKKK','YY...G...R...B...K...R...B...K..','R...K...R...B...G...Y...R...B...','RRBBYY...KKK...RRR...BGG...R...B'],
-    ['KRBYGYBGGRBGYBGRKKGBRRBGGKKBGBRB','RGBKBBRBBKGBGBKBRKGRYKYKKBBBRKKR','BKRBGBBRBRRKKBGRKGBRBBBRKKKKBGYB','KYBGGBYBGYKKBGBKBBBBRBBGBBRBRBYK'],
-    ['KBGRYGYGBRKYBGGBBBBBBRKKKKKKKKKK','RRBBYYYYYGGGBRKBGBBGBGBGBGBRKBGB','BBBBRRRRRRRRRRRRRRRRRRRRRRRRRRRR','YYGBBBBBBRKKKKKKKKKKKKKKKKKKKKKK']
-  ];
-  var cells, piece, row, hold;
-  function reset() { cells = new Array(512).fill(''); piece = 0; row = 0; hold = 0; }
-  function draw() {
-    var painted = 0;
-    for (var q = 0; q < 512; q += 1) {
-      if (cells[q]) { painted += 1; }
-      els[q].style.background = COL[cells[q]] || '#162036';
-    }
-    pct.textContent = Math.round(painted * 100 / 512) + '%';
+  if (window.fetch) {
+    fetch('data/evaluation.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } return r.json(); })
+      .then(show)
+      .catch(function () { status.textContent = 'Begins soon'; });
   }
-  function step() {
-    if (hold > 0) { hold -= 1; return; }
-    if (row === 4) {
-      piece = (piece + 1) % PIECES.length; row = 0;
-      cells = new Array(512).fill('');
-      ticker.textContent = 'painting ' + (piece + 1) + ' of ' + PIECES.length;
-      draw(); hold = 2; return;
-    }
-    var line = PIECES[piece][row];
-    for (var i = 0; i < 32; i += 1) { cells[row * 32 + i] = line[i] === '.' ? '' : line[i]; }
-    ticker.textContent = 'row ' + (row + 1) + ': ' + line;
-    row += 1; draw();
-    if (row === 4) { hold = 6; }
-  }
-  reset();
-  ticker.textContent = 'painting 1 of ' + PIECES.length;
-  draw();
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setInterval(step, 700); } else { for (var z = 0; z < 4; z += 1) { step(); } }
 })();
 </script>
 </body>
