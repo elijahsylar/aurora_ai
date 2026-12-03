@@ -1,20 +1,15 @@
-# Aurora: from pattern engine to blank-slate agent
+# Aurora
 
-A static site about the evolution of Aurora, a research platform that gives a program a canvas and a small set of commands and records what it does. The main page follows the system in six chapters, from a generative pattern engine, to language models choosing every stroke, to an agent that has to learn what its actions do. Each chapter states what it revealed and cites its evidence.
-
-The appendix is the pilot report: the March to June 2026 pilot of 26 models, the dataset it produced, a review of that dataset, and the SQL behind its numbers.
+A one-page static site about Aurora, a research project that gives small, locally hosted language models a world, time, memory and the means to create, with no instruction to do so, and records what they do. The page covers how a step works, what the beta runs showed, and a timeline from May 2025 to now.
 
 Author: Elijah Sylar Camp.
 
 ## Folder layout
 
-- `index.html`: the main page.
-- `style.css`, `motion.js`: the site's styles and scripts (no third-party requests).
-- `img/`: the main page's figures; `img/v3/` holds the panels for the chapter 6 comparison slider.
-- `data/`: the recorded replay of one rebuild session, used by the chapter 5 player.
-- `fonts/`: IBM Plex Sans and IBM Plex Mono, under the SIL Open Font License (license files included).
-- `pilot/`: the appendix. `pilot/index.html` is the pilot report, `pilot/queries.sql` the read-only SQL behind its numbers, `pilot/figures/` its canvases and charts.
-- `queries.sql`, `figures/`: copies kept at their earlier addresses, so old links still work. Old links to sections of the report (for example `#limitations`) are forwarded to the appendix.
+- `index.html`: the whole page, with its styles and script inline. It makes no third-party requests.
+- `media/`: the two videos in the results section and their posters.
+- `fonts/`: Inter, JetBrains Mono and Space Grotesk, under the SIL Open Font License (`LICENSES-new-site.txt`).
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: the site icon.
 
 ## Code and data
 

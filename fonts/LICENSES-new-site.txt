@@ -1,4 +1,4 @@
-Some of the files packed into this page (the "__bundler/manifest" data in this file, unpacked by the page’s script when it opens) are font files downloaded unchanged from Google Fonts (fonts.gstatic.com) when the page was saved. Google Fonts serves each family in pieces, one file per range of characters, so these may not be complete families. Each family’s license follows and still applies to its files. If you pass this file on, keep this comment in it.
+The three font files in this folder (inter-latin.woff2, jetbrains-mono-latin.woff2, space-grotesk-latin.woff2) are the latin subsets served by Google Fonts (fonts.gstatic.com), unchanged. They may not be complete families. Each family's license follows and still applies to its file.
 
 Inter
 
