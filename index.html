@@ -264,15 +264,23 @@ html{scroll-behavior:smooth}
 <section id="live" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
 <div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #38BDF8">COMING NEXT</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #38BDF8">LIVE VIEW</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Watch it live</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models will take turns in the same starting world, and anyone will be able to watch.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models take turns in the same starting world. While a session runs, this view follows it: the world as it stands, where the model is, and what it last chose, updated every 15 seconds.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 999 1 480px; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view opens with the first evaluation run.</div>
+<div id="lv-box" style="flex: 999 1 480px; align-self: flex-start; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div id="lv-stage" aria-hidden="true" style="position: absolute; inset: 0; perspective: 1100px; display: none"></div>
+<div id="lv-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view opens with the first evaluation run.</div>
+<div id="lv-badge" style="position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E6EAF2; background: rgba(10, 15, 30, 0.8); border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px"><span id="lv-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6B7890"></span><span id="lv-status">Between sessions</span></div>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div id="lv-info" style="display: none; flex-direction: column; gap: 10px; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
+<div id="lv-who" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; color: #E6EAF2"></div>
+<dl id="lv-lines" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; margin-top: 4px">THE CANVAS NOW</div>
+<div id="lv-canvas" role="img" aria-label="The canvas on the easel, as it is now" style="display: grid; gap: 1px; background: #24304D; border: 1px solid #24304D; border-radius: 4px; overflow: hidden"></div>
+</div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
 <div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span>Llama 2 7B</span>
@@ -534,6 +542,94 @@ html{scroll-behavior:smooth}
       .then(show)
       .catch(function () { status.textContent = 'Begins soon'; });
   }
+})();
+</script>
+<script>
+// The live view (2026-12-03): drawn here from data/live.json, which the laptop uploads every 15 seconds while a
+// session runs. "Live" only while the file is less than a minute old; otherwise "Between sessions".
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const probe = document.createElement('span');
+  const css = (name, fallback) => {
+    probe.style.color = ''; const n = String(name || '').replace(/\s+/g, '').toLowerCase();
+    probe.style.color = n; return probe.style.color ? n : fallback;
+  };
+  const CELL = { K: '#141414', R: '#D72626', B: '#2454D6', Y: '#F4C81A', G: '#22A048', '.': '#F4F6FA' };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let built = '', fig = null, unit = 10, last = null;
+
+  function box(u, x, y, w, h, z, top, side, front) {   // a raised box: its top face, a side and a front, like the hero's
+    return `<div style="position:absolute;left:${(x - 1) * u}px;top:${(y - 1) * u}px;width:${w * u}px;height:${h * u}px;transform-style:preserve-3d;transform:translateZ(${z}px);background:${top}">`
+      + `<div style="position:absolute;left:0;top:100%;width:100%;height:${z}px;transform-origin:top;transform:rotateX(-90deg);background:${front}"></div>`
+      + `<div style="position:absolute;left:100%;top:0;width:${z}px;height:100%;transform-origin:left;transform:rotateY(90deg);background:${side}"></div></div>`;
+  }
+  function wall(u, x, y, w, h, z) {
+    return `<div style="position:absolute;left:${(x - 1) * u}px;top:${(y - 1) * u}px;width:${w * u}px;height:${h * u}px;box-sizing:border-box;border:${Math.max(2, u * 0.18)}px solid #D3DAE8;transform:translateZ(1px)"></div>`;
+  }
+  function draw(d) {
+    const W = d.world.w, H = d.world.h, stage = $('lv-stage');
+    const r = $('lv-box').getBoundingClientRect();
+    unit = Math.max(4, Math.min((r.width * 0.78) / W, (r.height * 1.25) / H));
+    const key = JSON.stringify([d.world, unit]);
+    if (key !== built) {                                    // the world changed (a request built) or the box resized
+      built = key;
+      const u = unit;
+      let html = `<div id="lv-plane" style="position:absolute;left:50%;top:52%;width:${W * u}px;height:${H * u}px;margin-left:${-W * u / 2}px;margin-top:${-H * u / 2}px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-24deg);background:#0D1426;background-image:linear-gradient(#17213A 1px,transparent 1px),linear-gradient(90deg,#17213A 1px,transparent 1px);background-size:${u}px ${u}px">`;
+      for (const p of d.world.places) {
+        html += `<div style="position:absolute;left:${(p.x - 1) * u}px;top:${(p.y - 1) * u}px;width:${p.w * u}px;height:${p.h * u}px;background:${css(p.color, '#E9EDF5')};opacity:0.9"></div>`;
+        if (p.walls) html += wall(u, p.x, p.y, p.w, p.h, u);
+        html += `<div style="position:absolute;left:${(p.x - 1) * u + 4}px;top:${(p.y - 1) * u + 3}px;font:600 ${Math.max(8, u * 0.55)}px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#1B2540;text-transform:uppercase;white-space:nowrap">${esc(p.name)}</div>`;
+      }
+      for (const o of d.world.things) {
+        const door = o.kind === 'door';
+        const z = door ? u * 1.4 : Math.max(u * 0.35, Math.min(u * 1.6, (parseFloat(o.height) || 0.8) * u));
+        const c = css(o.color, '#E9EDF5');
+        html += door ? box(u, o.x, o.y, o.w, o.h, z, '#8A5A2B', '#6B4420', '#7A4F25')
+                     : box(u, o.x, o.y, o.w, o.h, z, c === 'white' ? '#F7F9FC' : c, '#B8C2D6', '#CBD2E1');
+      }
+      html += `<div id="lv-fig" style="position:absolute;width:${u}px;height:${u}px;transform-style:preserve-3d;transition:left 1.4s ease-in-out,top 1.4s ease-in-out">`
+        + `<div style="position:absolute;left:-40%;top:-40%;width:180%;height:180%;border-radius:50%;background:rgba(52,211,153,.30);border:${Math.max(2, u * 0.12)}px solid #34D399;box-shadow:0 0 ${u}px #34D399"></div>`
+        + `<div id="lv-body" style="position:absolute;left:15%;top:50%;width:70%;height:${u * 2.2}px;transform-origin:top;transform:rotateX(-90deg) rotateY(24deg);border-radius:${u * 0.3}px ${u * 0.3}px 3px 3px;background:#E9EDF5;box-shadow:inset -${u * 0.15}px 0 0 rgba(0,0,0,.18)"><div id="lv-head" style="position:absolute;left:5%;top:-${u * 0.85}px;width:90%;height:${u * 0.85}px;border-radius:50%;background:#E0B48C;border-top:${Math.max(3, u * 0.22)}px solid #4A3420"></div></div></div>`;
+      html += '</div>';
+      stage.innerHTML = html;
+      fig = $('lv-fig');
+    }
+    if (fig && d.position && d.position.x) {
+      fig.style.left = `${(d.position.x - 1) * unit}px`; fig.style.top = `${(d.position.y - 1) * unit}px`;
+      const a = d.appearance || {};
+      $('lv-body').style.background = css(a.clothing_color, '#E9EDF5');
+      $('lv-head').style.background = css(a.skin_color, '#E0B48C');
+      $('lv-head').style.borderTopColor = css(a.hair_color, '#4A3420');
+    }
+    $('lv-who').textContent = `${d.model || 'A model'}${d.run ? ` · run ${d.run}` : ''}`;
+    const lines = [['World day', `${d.world_day}, ${d.world_time}`], ['In the', d.at || d.place], ['Doing', d.asleep ? 'asleep' : (d.doing || d.last_choice)],
+      ['Last choice', d.last_choice], ['Latest work', d.latest_work ? `${d.latest_work.kind}: ${d.latest_work.title || 'untitled'}` : 'none yet'],
+      ['Steps today', d.steps_today]];
+    $('lv-lines').innerHTML = lines.map(([k, v]) => `<dt style="color:#A3AEC2">${esc(k)}</dt><dd style="margin:0;color:#E6EAF2;overflow-wrap:anywhere">${esc(v)}</dd>`).join('');
+    const cv = d.canvas || { w: 32, h: 16, rows: [] }, g = $('lv-canvas');
+    g.style.gridTemplateColumns = `repeat(${cv.w}, 1fr)`;
+    g.innerHTML = (cv.rows.length ? cv.rows : Array(cv.h).fill('.'.repeat(cv.w))).map((row) =>
+      [...row].map((ch) => `<i style="display:block;aspect-ratio:1;background:${CELL[ch] || CELL['.']}"></i>`).join('')).join('');
+  }
+  function status(d) {
+    const age = d ? (Date.now() - Date.parse(d.updated_utc)) / 1000 : Infinity;
+    const live = age < 60;
+    $('lv-status').textContent = live ? 'Live' : 'Between sessions';
+    $('lv-dot').style.background = live ? '#34D399' : '#6B7890';
+  }
+  async function tick() {
+    try {
+      const r = await fetch(`data/live.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(String(r.status));
+      last = await r.json();
+      $('lv-empty').style.display = 'none'; $('lv-stage').style.display = 'block';
+      $('lv-badge').style.display = 'flex'; $('lv-info').style.display = 'flex';
+      draw(last);
+    } catch (e) { /* no live.json yet: the first evaluation run has not started */ }
+    status(last);
+  }
+  tick(); setInterval(tick, 15000); setInterval(() => status(last), 5000);
+  window.addEventListener('resize', () => { if (last) { built = ''; draw(last); } });
 })();
 </script>
 </body>
