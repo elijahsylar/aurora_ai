@@ -85,6 +85,8 @@ html{scroll-behavior:smooth}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rail{animation:grow linear both;animation-timeline:view();animation-range:entry 20% exit 70%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ew-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:720px){.ew-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style>
 </head>
 <body>
@@ -97,6 +99,7 @@ html{scroll-behavior:smooth}
 <a href="#how" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">How it works</a>
 <a href="#evaluation" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Evaluation</a>
 <a href="#timeline" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Timeline</a>
+<a href="#earlier" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Earlier work</a>
 <a href="#about" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Elijah Sylar Camp</a>
 </nav>
 </header>
@@ -376,6 +379,7 @@ html{scroll-behavior:smooth}
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Many models, one database</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">26 models take turns in the same setup, and every session lands in one record.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FDE68A; background: #2E2410; border-radius: 6px; padding: 5px 10px">3,060 sessions · 98,335 saved thoughts</span>
+<a href="/gallery/" style="align-self: flex-start; font-size: 15px; padding: 10px 0">The paintings from this phase</a>
 </div>
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
@@ -413,6 +417,51 @@ html{scroll-behavior:smooth}
 </div>
 
 </div>
+</div>
+</section>
+
+<section id="earlier" style="background: #0E1528; border-top: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #FBBF24">MARCH 2026</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Earlier work</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Canvases from the first weeks of the many-models phase, each made by a different local model. Nothing scored them.</p>
+</div>
+<div class="ew-grid">
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/qwen/aurora_20260312_102047_qwen_base.png" width="600" height="600" loading="lazy" alt="Painting by qwen, Mar 12, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">qwen</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 12, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/hermes3/aurora_20260313_163351_hermes3_energized.png" width="600" height="600" loading="lazy" alt="Painting by hermes3, Mar 13, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">hermes3</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 13, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/llama3-abliterated/aurora_20260313_222839_llama3-abliterated_free.png" width="600" height="600" loading="lazy" alt="Painting by llama3-abliterated, Mar 13, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">llama3-abliterated</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 13, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/llama3.1/aurora_20260314_232714_llama3.1_base.png" width="600" height="600" loading="lazy" alt="Painting by llama3.1, Mar 14, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">llama3.1</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 14, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/deepseek-r1-8b/aurora_20260316_111340_deepseek-r1-8b_freedom.png" width="600" height="600" loading="lazy" alt="Painting by deepseek-r1-8b, Mar 16, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">deepseek-r1-8b</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 16, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/llama2-base/aurora_20260316_163556_llama2-base_base.png" width="600" height="600" loading="lazy" alt="Painting by llama2-base, Mar 16, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">llama2-base</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 16, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/glm4/aurora_20260318_114508_glm4_base.png" width="600" height="600" loading="lazy" alt="Painting by glm4, Mar 18, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">glm4</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 18, 2026</span></figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/gallery/llama2/aurora_20260318_155453_llama2_freedom.png" width="600" height="600" loading="lazy" alt="Painting by llama2, Mar 18, 2026" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #000">
+<figcaption style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6EAF2; overflow-wrap: anywhere">llama2</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">Mar 18, 2026</span></figcaption>
+</figure>
+</div>
+<a href="/gallery/" style="align-self: flex-start; border: 1px solid #3A4A6B; color: #E6EAF2; text-decoration: none; font-weight: 500; font-size: 16px; padding: 13px 22px; border-radius: 8px">See all</a>
 </div>
 </section>
 
