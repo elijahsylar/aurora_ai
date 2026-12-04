@@ -306,7 +306,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">THE EVALUATION RUNS</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">What the models made in the evaluation runs, newest first: their paintings, drawn here from their grids; their music, played here from its notes; and their requests, with the answer each got. A request's words are shown only when it was built.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">What the models made in the evaluation runs, newest first: their paintings, drawn here from their grids; their music, played here from its notes; and the requests the developer approved or built, with their words and the answer each got.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <div role="tablist" aria-label="Kinds of works" style="display: flex; gap: 6px; flex-wrap: wrap">
@@ -379,7 +379,7 @@ html{scroll-behavior:smooth}
   }
   function render() {
     const m = $('wk-model').value;
-    const shown = items.filter((i) => i.kind === kind && (!m || i.model === m))
+    const shown = items.filter((i) => i.kind === kind && (!m || i.model === m) && (i.kind !== 'request' || i.text))   // approved or built only
       .sort((a, b) => b.run - a.run || b.day - a.day || b.number - a.number);
     stop();
     $('wk-empty').style.display = shown.length ? 'none' : 'block';
@@ -388,7 +388,7 @@ html{scroll-behavior:smooth}
     $('wk-list').innerHTML = shown.map((i, k) => {
       if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
       if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
-      return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<div style="font-size:14px;color:#E6EAF2">${esc(i.answer)}</div>${i.text ? `<blockquote style="margin:0;padding-left:10px;border-left:2px solid #34D399;font-size:14px;color:#C7D0E0;overflow-wrap:anywhere">${esc(i.text)}</blockquote>` : ''}</div>`;
+      return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<blockquote style="margin:0;padding-left:10px;border-left:2px solid #34D399;font-size:14px;color:#C7D0E0;overflow-wrap:anywhere">${esc(i.text)}</blockquote><div style="font-size:14px;color:#E6EAF2">${esc(i.answer)}</div></div>`;
     }).join('');
     $('wk-list').querySelectorAll('canvas[data-k]').forEach((cv) => paint(cv, shown[+cv.dataset.k].rows || []));
     $('wk-list').querySelectorAll('.wk-play').forEach((b) => b.addEventListener('click', () => play(b, shown[+b.dataset.k].notes)));
