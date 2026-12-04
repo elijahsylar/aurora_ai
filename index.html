@@ -273,6 +273,10 @@ html{scroll-behavior:smooth}
 <div id="lv-box" style="flex: 999 1 480px; align-self: flex-start; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <iframe id="lv-view" title="The world in 3D, as the model lives in it now" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #CFD6DD"></iframe>
 <div id="lv-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view shows the world while a session runs.</div>
+<div id="lv-dream" role="status" aria-live="polite" style="position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 20px 44px; text-align: center; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, rgba(30, 50, 120, 0.28), rgba(6, 10, 32, 0.62) 75%); transition: opacity 1.2s ease">
+<div id="lv-dream-title" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #E6EAF2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6)"></div>
+<div id="lv-dream-when" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C7D2FE; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6)"></div>
+</div>
 <div id="lv-hint" style="position: absolute; bottom: 10px; left: 12px; display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A4A6B; background: rgba(255, 255, 255, 0.7); border-radius: 6px; padding: 3px 8px; pointer-events: none">drag to rotate · scroll to zoom · right-drag to pan</div>
 <div id="lv-badge" style="position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E6EAF2; background: rgba(10, 15, 30, 0.8); border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px; pointer-events: none"><span id="lv-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6B7890"></span><span id="lv-status">Between sessions</span></div>
 </div>
@@ -752,11 +756,37 @@ html{scroll-behavior:smooth}
     $('lv-looks').innerHTML = looks.map(([k, v, c]) => `<dt style="color:#A3AEC2">${esc(k)}</dt><dd style="margin:0;color:#E6EAF2;overflow-wrap:anywhere">${val(v, c)}</dd>`).join('');
     paintCanvas(d.canvas || { w: 32, h: 16, rows: [] });
   }
+  // The sessions (docs/eval-plan.md): two a day, each on the developer's go: 04:00 and 13:00 Hawaii time, 14:00 and
+  // 23:00 UTC. The next start is the first of those after now.
+  function nextSession(now) {
+    const d = new Date(now), out = [];
+    for (let day = 0; day < 3; day++) for (const h of [14, 23]) out.push(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + day, h, 0));
+    const t = new Date(out.find((x) => x > now));
+    const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()];
+    return `${mon} ${t.getUTCDate()}, ${String(t.getUTCHours()).padStart(2, '0')}:00 UTC`;
+  }
+  // asleep: its night (21:00 to 04:00 world time) while a session runs, or a session that ended with it asleep (each
+  // session ends after its night); between sessions: no session, and it was not asleep when the last one stopped
+  function asleep(d) {
+    if (d.asleep) return true;
+    const m = /(\d\d):(\d\d)/.exec(d.world_time || '');
+    return !!m && (Number(m[1]) >= 21 || Number(m[1]) < 4);
+  }
   function status(d) {
     const age = d ? (Date.now() - Date.parse(d.updated_utc)) / 1000 : Infinity;
     const live = age < 60;
     $('lv-status').textContent = live ? 'Live' : 'Between sessions';
     $('lv-dot').style.background = live ? '#34D399' : '#6B7890';
+    const mode = live && !asleep(d) ? 'awake' : (d && asleep(d) ? 'dreaming' : 'between');
+    const box = $('lv-dream');
+    if (mode === 'awake') box.style.display = 'none';
+    else {
+      box.style.display = 'flex';
+      $('lv-dream-title').textContent = mode === 'dreaming' ? 'The model is dreaming.' : 'Between sessions.';
+      $('lv-dream-when').textContent = mode === 'dreaming' ? `It will wake again at ${nextSession(Date.now())}.` : `The next session begins at ${nextSession(Date.now())}.`;
+    }
+    window.__lvMode = mode;
+    try { const w = $('lv-view').contentWindow; if (w && w.__siteSleep) w.__siteSleep(mode === 'dreaming'); } catch (e) { /* the view is still loading */ }
   }
   async function tick() {
     try {
@@ -768,6 +798,7 @@ html{scroll-behavior:smooth}
       draw(last);
     } catch (e) { /* no live.json */ }
     status(last);
+    setTimeout(() => status(last), 4000);                 // once more when the 3D view has loaded
   }
   tick(); setInterval(tick, 15000); setInterval(() => status(last), 5000);
   window.addEventListener('resize', () => { if (last) { painted = ''; paintCanvas(last.canvas || { w: 32, h: 16, rows: [] }); } });
