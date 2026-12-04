@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-04",
-  "status": "Running: run 29, Llama 2 7B, the first of nine (since Dec 4, 2026)",
+  "status": "Day 1 begins Dec 4, 2026, 1:00 PM HST (23:00 UTC), with run 30.",
   "runs_total": 9,
   "world_days_total": 27,
   "models": [
@@ -25,5 +25,7 @@
       "steps": 0,
       "unique_creations": 0
     }
-  ]
+  ],
+  "start_utc": "2026-12-04T23:00:00Z",
+  "first_run": 30
 }

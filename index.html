@@ -293,17 +293,17 @@ html{scroll-behavior:smooth}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
-<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
-<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span>Llama 2 7B</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #34D399">running · run 29</span>
+<div data-model="Llama 2 7B" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span><span class="tm-name">Llama 2 7B</span></span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
 </div>
-<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
-<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #38BDF8"></span>Kimi-VL-A3B</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+<div data-model="Kimi-VL-A3B" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #38BDF8"></span><span class="tm-name">Kimi-VL-A3B</span></span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
 </div>
-<div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
-<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span>Phi-4-mini</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+<div data-model="Phi-4-mini" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span><span class="tm-name">Phi-4-mini</span></span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
 </div>
 <div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 8px; margin-top: auto; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">LATEST PAINTING</div>
@@ -323,7 +323,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">WHAT THEY MADE</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids; its music, played here from its notes; and the requests the developer approved or built, with their words and the answer each got. Runs outside the evaluation are marked (rehearsal, beta). New works appear here as a run makes them.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids; its music, played here from its notes; and the requests the developer approved or built, with their words and the answer each got. The evaluation begins with run 30; works from the runs before it are marked pre-evaluation (rehearsals and betas). New works appear here as a run makes them.</p>
 </div>
 <div id="wk-pick" style="display: none; flex-direction: column; gap: 14px">
 <div role="tablist" id="wk-models" aria-label="Models" style="display: flex; gap: 8px; flex-wrap: wrap"></div>
@@ -350,6 +350,10 @@ html{scroll-behavior:smooth}
 .wk-play { align-self: flex-start; min-height: 44px; min-width: 96px; touch-action: manipulation; font: 600 15px Inter, sans-serif; color: #06281C; background: #34D399; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer }
 .wk-play[aria-pressed="true"] { background: #F59E0B }
 .wk-play[data-state="paused"] { background: #38BDF8 }
+.wk-group { grid-column: 1 / -1; margin-top: 8px; font: 600 13px 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #34D399; border-bottom: 1px solid #24304D; padding-bottom: 6px }
+.wk-group[data-phase="pre-evaluation"] { color: #A3AEC2 }
+.wk-phase { display: inline-block; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px; margin-right: 4px; color: #06281C; background: #34D399 }
+.wk-phase[data-phase="pre-evaluation"] { color: #C7D0E0; background: #24304D }
 </style>
 <script>
 // Works (2026-12-03): from data/works.json, which the laptop uploads when a work is finished or a request answered.
@@ -452,7 +456,8 @@ html{scroll-behavior:smooth}
     const ms = models();
     if (!picked || !ms.includes(model)) model = ms[0] || '';
     $('wk-pick').style.display = ms.length ? 'flex' : 'none';
-    $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m)}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
+    const nameOf = (m) => { const n = listed().filter((i) => i.model === m && i.name).sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || String(b.series || '').localeCompare(String(a.series || '')))[0]; return n ? ` - ${n.name}` : ''; };
+    $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m + nameOf(m))}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
     $('wk-models').querySelectorAll('.wk-model').forEach((b) => b.addEventListener('click', () => { model = b.dataset.m; picked = true; drawModels(); render(); }));
     const n = (k) => listed().filter((i) => i.model === model && i.kind === k).length;
     if (!n(kind)) kind = ['painting', 'music', 'request'].find((k) => n(k)) || 'painting';     // never open on an empty kind
@@ -467,12 +472,17 @@ html{scroll-behavior:smooth}
     stop();
     $('wk-empty').style.display = shown.length ? 'none' : 'block';
     $('wk-empty').textContent = listed().length ? `Nothing of this kind from ${model} yet.` : 'Works appear here once the first run makes them.';
-    const meta = (i) => `<div class="wk-meta">${esc(i.model)} · run ${esc(i.run)}${i.label ? ` (${esc(i.label)})` : ''} · world day ${esc(i.day)}</div>`;
-    $('wk-list').innerHTML = shown.map((i, k) => {
+    const ph = (i) => i.phase || (i.run >= 30 && !i.label ? 'evaluation' : 'pre-evaluation');
+    const chip = (i) => `<span class="wk-phase" data-phase="${ph(i)}">${ph(i) === 'evaluation' ? 'Evaluation' : 'Pre-evaluation'}</span>`;
+    const meta = (i) => `<div class="wk-meta">${chip(i)} ${esc(i.model)}${i.name ? ` - ${esc(i.name)}` : ''} · run ${esc(i.run)}${i.label ? ` (${esc(i.label)})` : ''} · world day ${esc(i.day)}</div>`;
+    // the list in two groups, each under its heading: the evaluation (run 30 on), then the pre-evaluation before it
+    const head = (k) => { const here = ph(shown[k]), before = k ? ph(shown[k - 1]) : null; if (here === before) return '';
+      return `<div class="wk-group" data-phase="${here}">${here === 'evaluation' ? 'Evaluation · from run 30, Dec 4, 2026' : 'Pre-evaluation · rehearsals and betas, before run 30'}</div>`; };
+    $('wk-list').innerHTML = shown.map((i, k) => head(k) + (() => {
       if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
       if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
       return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<blockquote style="margin:0;padding-left:10px;border-left:2px solid #34D399;font-size:14px;color:#C7D0E0;overflow-wrap:anywhere">${esc(i.text)}</blockquote><div style="font-size:14px;color:#E6EAF2">${esc(i.answer)}</div></div>`;
-    }).join('');
+    })()).join('');
     $('wk-list').querySelectorAll('canvas[data-k]').forEach((cv) => paint(cv, shown[+cv.dataset.k].rows || []));
     $('wk-list').querySelectorAll('.wk-play').forEach((b) => b.addEventListener('click', () => play(b, shown[+b.dataset.k].notes)));
   }
@@ -545,7 +555,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation so far</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Day 1 of the evaluation: December 4, 2026, 1:00 PM Hawaii time (23:00 UTC), with run 30. The runs before it were pre-evaluation: rehearsals and betas. Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
 </div>
 <div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Running</div>
 <div id="eval-cards" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"></div>
@@ -616,15 +626,15 @@ html{scroll-behavior:smooth}
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px solid #34D399"></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 2 TO 3, 2026</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Three beta runs</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Short trial runs to test the world and the measures before the evaluation.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 2 TO 4, 2026 · PRE-EVALUATION</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Rehearsals and betas</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Runs to test the world and the measures before the evaluation: a rehearsal with Llama 2 7B (run 27), betas with Kimi-VL-A3B (28, 28b) and Phi-4-mini, and Llama 2 7B again (run 29). Their works are on this page, marked pre-evaluation.</p>
 </div>
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px dashed #A3AEC2"></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · NOW</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The evaluation is running, then the live watch</h3>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 1:00 PM HST (23:00 UTC) · EVALUATION, DAY 1</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The evaluation begins with run 30, then the live watch</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three models, three repeats each, three simulated days per run, on a frozen version of the world and in rotating order. A creation is counted only if it is unique: not copied from the page and not a repeat of its own earlier work. Then three models rotating live on this site.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C7D0E0; background: #1B2540; border-radius: 6px; padding: 5px 10px">9 runs · 27 simulated days</span>
 </div>
@@ -734,7 +744,11 @@ html{scroll-behavior:smooth}
     var t = { runs_finished: 0, world_days: 0, steps: 0, unique_creations: 0 };
     models.forEach(function (m) { Object.keys(t).forEach(function (k) { t[k] += Number(m[k]) || 0; }); });
     // the status line as data/evaluation.json gives it; the counts appear once a run has finished
-    status.textContent = typeof d.status === 'string' && d.status ? d.status : 'Running';
+    // Day 1 (data/evaluation.json start_utc): before it, when it begins; from it, that it began, with the run when one is live
+    var start = Date.parse(d.start_utc || '2026-12-04T23:00:00Z'), WHEN = 'Dec 4, 2026, 1:00 PM HST (23:00 UTC)';
+    status.textContent = Date.now() < start ? 'Day 1 begins ' + WHEN + ', with run ' + (d.first_run || 30) + '.'
+      : 'The evaluation is running. Day 1 began ' + WHEN + '.';
+    window.__evalStatus = status.textContent;
     if (!(t.runs_finished > 0)) return;
     cards.textContent = '';
     cards.appendChild(card('All models', '', t, true, d));
@@ -792,19 +806,40 @@ html{scroll-behavior:smooth}
     const mine = ((works && works.items) || []).filter((i) => i.kind === 'painting' && i.model === d.model && (i.rows || []).length);
     mine.sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || b.day - a.day || b.number - a.number);
     const p = mine[0], box = $('lv-last-box');
+    threeModels(d);
     window.__lvLastItem = p ? { run: p.run, label: p.label || '', number: p.number, title: p.title || '' } : null;
     if (!p) { box.style.display = 'none'; return; }
     box.style.display = 'flex';
     $('lv-last-title').textContent = p.title || '';
     $('lv-last-title').style.display = p.title ? 'block' : 'none';     // untitled: the heading LATEST PAINTING is its label
-    $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day}`;
+    $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day}${(p.phase || (p.run >= 30 && !p.label ? 'evaluation' : 'pre-evaluation')) === 'pre-evaluation' ? ' · pre-evaluation' : ''}`;
     $('lv-last').setAttribute('aria-label', `${p.title || 'Its latest painting'}, finished in run ${p.run}`);
     paintCanvas({ w: Math.max(...p.rows.map((r) => r.length)), h: p.rows.length, rows: p.rows }, 'lv-last');
   }
+  // the three models: each with the name it chose at the mirror in its newest run (its running run first), and where it
+  // stands: running now (evaluation or pre-evaluation), or the evaluation not started for it yet
+  function threeModels(d) {
+    const items = (works && works.items) || [];
+    document.querySelectorAll('#live [data-model]').forEach((row) => {
+      const m = row.dataset.model;
+      const mine = items.filter((i) => i.model === m && i.name).sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || String(b.series || '').localeCompare(String(a.series || '')));
+      const running = d && d.model === m && Date.now() - Date.parse(d.updated_utc) < 60000;
+      const name = (d && d.model === m && (d.appearance || {}).name) || (mine[0] && mine[0].name) || '';
+      row.querySelector('.tm-name').textContent = name ? `${m} - ${name}` : m;
+      const st = row.querySelector('.tm-status');
+      const evalRun = items.some((i) => i.model === m && (i.phase === 'evaluation'));
+      st.textContent = running ? (d.phase === 'evaluation' ? `running · run ${d.run}` : `pre-evaluation · run ${d.run}`)
+        : (evalRun ? 'evaluation started' : 'evaluation not started');
+      st.style.color = running ? '#34D399' : '#A3AEC2';
+    });
+  }
+  window.__lvThree = () => [...document.querySelectorAll('#live [data-model]')].map((r) => [r.querySelector('.tm-name').textContent, r.querySelector('.tm-status').textContent]);
   function draw(d) {
     const view = $('lv-view');
     if (!view.src) { view.src = 'data/world3d/index.html?clean=1&zoom=13'; view.style.display = 'block'; }
-    $('lv-who').textContent = `${d.model || 'A model'}${d.run ? ` · run ${d.run}` : ''}`;
+    const chosen = (d.appearance || {}).name;
+    $('lv-who').textContent = `${d.model || 'A model'}${chosen ? ` - ${chosen}` : ''}${d.run ? ` · run ${d.run}` : ''}${d.phase === 'pre-evaluation' ? ' · pre-evaluation' : ''}`;
+    threeModels(d);
     const lines = [['World day', `${d.world_day}, ${d.world_time}`], ['In the', d.at || d.place], ['Doing', d.asleep ? 'asleep' : (d.doing || d.last_choice)],
       ['Last choice', d.last_choice], ['Latest work', d.latest_work ? `${d.latest_work.kind}: ${d.latest_work.title || 'untitled'}` : 'none yet'],
       ['Steps today', d.steps_today]];
