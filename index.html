@@ -269,9 +269,11 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Three models take turns in the same starting world. While a session runs, this view follows it: the world as it stands, where the model is, and what it last chose, updated every 15 seconds.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div id="lv-box" style="flex: 999 1 480px; align-self: flex-start; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div id="lv-box" style="flex: 999 1 480px; align-self: flex-start; min-width: 0; position: relative; touch-action: none; user-select: none; cursor: grab; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <div id="lv-stage" aria-hidden="true" style="position: absolute; inset: 0; perspective: 1100px; display: none"></div>
 <div id="lv-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view opens with the first evaluation run.</div>
+<button id="lv-reset" type="button" aria-label="Reset the view to the start" title="Reset the view" style="position: absolute; top: 10px; right: 10px; display: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E6EAF2; background: rgba(10, 15, 30, 0.85); border: 1px solid #3A4A6B; border-radius: 8px; padding: 7px 11px; cursor: pointer">Reset view</button>
+<div id="lv-hint" style="position: absolute; bottom: 10px; left: 12px; display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7890; pointer-events: none">drag to rotate · scroll to zoom · shift-drag to pan</div>
 <div id="lv-badge" style="position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E6EAF2; background: rgba(10, 15, 30, 0.8); border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px"><span id="lv-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6B7890"></span><span id="lv-status">Between sessions</span></div>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -557,6 +559,12 @@ html{scroll-behavior:smooth}
   const CELL = { K: '#141414', R: '#D72626', B: '#2454D6', Y: '#F4C81A', G: '#22A048', '.': '#F4F6FA' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let built = '', fig = null, unit = 10, last = null;
+  // the camera (2026-12-03): drag rotates, the wheel or a pinch zooms, shift-drag, right-drag or two fingers pan
+  const START = { spin: -24, tilt: 56, zoom: 1, px: 0, py: 0 };
+  let cam = { ...START };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const camera = () => `translate(${cam.px}px,${cam.py}px) scale(${cam.zoom}) rotateX(${cam.tilt}deg) rotateZ(${cam.spin}deg)`;
+  const applyCam = () => { const pl = $('lv-plane'); if (pl) pl.style.transform = camera(); window.__lvCam = { ...cam }; };
 
   function box(u, x, y, w, h, z, top, side, front) {   // a raised box: its top face, a side and a front, like the hero's
     return `<div style="position:absolute;left:${(x - 1) * u}px;top:${(y - 1) * u}px;width:${w * u}px;height:${h * u}px;transform-style:preserve-3d;transform:translateZ(${z}px);background:${top}">`
@@ -574,7 +582,7 @@ html{scroll-behavior:smooth}
     if (key !== built) {                                    // the world changed (a request built) or the box resized
       built = key;
       const u = unit;
-      let html = `<div id="lv-plane" style="position:absolute;left:50%;top:52%;width:${W * u}px;height:${H * u}px;margin-left:${-W * u / 2}px;margin-top:${-H * u / 2}px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-24deg);background:#0D1426;background-image:linear-gradient(#17213A 1px,transparent 1px),linear-gradient(90deg,#17213A 1px,transparent 1px);background-size:${u}px ${u}px">`;
+      let html = `<div id="lv-plane" style="position:absolute;left:50%;top:52%;width:${W * u}px;height:${H * u}px;margin-left:${-W * u / 2}px;margin-top:${-H * u / 2}px;transform-style:preserve-3d;transform:${camera()};background:#0D1426;background-image:linear-gradient(#17213A 1px,transparent 1px),linear-gradient(90deg,#17213A 1px,transparent 1px);background-size:${u}px ${u}px">`;
       for (const p of d.world.places) {
         html += `<div style="position:absolute;left:${(p.x - 1) * u}px;top:${(p.y - 1) * u}px;width:${p.w * u}px;height:${p.h * u}px;background:${css(p.color, '#E9EDF5')};opacity:0.9"></div>`;
         if (p.walls) html += wall(u, p.x, p.y, p.w, p.h, u);
@@ -593,6 +601,7 @@ html{scroll-behavior:smooth}
       html += '</div>';
       stage.innerHTML = html;
       fig = $('lv-fig');
+      window.__lvCam = { ...cam };
     }
     if (fig && d.position && d.position.x) {
       fig.style.left = `${(d.position.x - 1) * unit}px`; fig.style.top = `${(d.position.y - 1) * unit}px`;
@@ -624,10 +633,48 @@ html{scroll-behavior:smooth}
       last = await r.json();
       $('lv-empty').style.display = 'none'; $('lv-stage').style.display = 'block';
       $('lv-badge').style.display = 'flex'; $('lv-info').style.display = 'flex';
+      $('lv-reset').style.display = 'block'; $('lv-hint').style.display = 'block';
       draw(last);
     } catch (e) { /* no live.json yet: the first evaluation run has not started */ }
     status(last);
   }
+  const lvBox = $('lv-box'), pts = new Map();
+  let mode = 'rotate', pinch = null;
+  const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  lvBox.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || !last) return;
+    lvBox.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    mode = (e.button === 2 || e.shiftKey) ? 'pan' : 'rotate';
+    pinch = pts.size === 2 ? two() : null;
+    lvBox.style.cursor = 'grabbing';
+  });
+  lvBox.addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId);
+    if (!p) return;
+    if (pts.size === 1) {
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (mode === 'pan') { cam.px += dx; cam.py += dy; }
+      else { cam.spin += dx * 0.4; cam.tilt = clamp(cam.tilt - dy * 0.3, 15, 85); }
+      p.x = e.clientX; p.y = e.clientY;
+    } else if (pts.size === 2) {                         // two fingers: pinch zooms, moving together pans
+      p.x = e.clientX; p.y = e.clientY;
+      const now = two();
+      if (pinch) { cam.zoom = clamp(cam.zoom * (now.d / Math.max(1, pinch.d)), 0.5, 3); cam.px += now.x - pinch.x; cam.py += now.y - pinch.y; }
+      pinch = now;
+    }
+    applyCam();
+  });
+  const up = (e) => { pts.delete(e.pointerId); pinch = pts.size === 2 ? two() : null; if (!pts.size) lvBox.style.cursor = 'grab'; };
+  lvBox.addEventListener('pointerup', up); lvBox.addEventListener('pointercancel', up);
+  lvBox.addEventListener('contextmenu', (e) => e.preventDefault());
+  lvBox.addEventListener('wheel', (e) => {                 // only while the pointer is over the box; the page scrolls everywhere else
+    if (!last) return;
+    e.preventDefault();
+    cam.zoom = clamp(cam.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), 0.5, 3);
+    applyCam();
+  }, { passive: false });
+  $('lv-reset').addEventListener('click', () => { cam = { ...START }; applyCam(); });
   tick(); setInterval(tick, 15000); setInterval(() => status(last), 5000);
   window.addEventListener('resize', () => { if (last) { built = ''; draw(last); } });
 })();
