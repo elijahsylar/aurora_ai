@@ -347,8 +347,9 @@ html{scroll-behavior:smooth}
 .wk-card { background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .wk-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: #E6EAF2; overflow-wrap: anywhere }
 .wk-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2 }
-.wk-play { align-self: flex-start; font: 600 14px Inter, sans-serif; color: #06281C; background: #34D399; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer }
+.wk-play { align-self: flex-start; min-height: 44px; min-width: 96px; touch-action: manipulation; font: 600 15px Inter, sans-serif; color: #06281C; background: #34D399; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer }
 .wk-play[aria-pressed="true"] { background: #F59E0B }
+.wk-play[data-state="paused"] { background: #38BDF8 }
 </style>
 <script>
 // Works (2026-12-03): from data/works.json, which the laptop uploads when a work is finished or a request answered.
@@ -357,11 +358,32 @@ html{scroll-behavior:smooth}
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CELL = { K: '#141414', R: '#D72626', B: '#2454D6', Y: '#F4C81A', G: '#22A048', '.': '#F4F6FA' };
   const FREQ = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.0, A: 440.0, B: 493.88 };   // the world's synth
-  let items = [], kind = 'painting', model = '', picked = false, nowModel = '', audio = null, nodes = [], playingBtn = null, endTimer = null;
+  let items = [], kind = 'painting', model = '', picked = false, nowModel = '', audio = null, nodes = [], playingBtn = null, endTimer = null, endAt = 0, keepAwake = null;
+  // the button: Play, then Pause while it plays, Resume while paused; it plays only when tapped, never by itself
+  function label(btn, state) {
+    btn.dataset.state = state;
+    btn.setAttribute('aria-pressed', String(state === 'playing'));
+    btn.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Play';
+  }
   function stop() {
     for (const n of nodes) { try { n.stop(); } catch (e) { /* already stopped */ } }
-    nodes = []; if (endTimer) clearTimeout(endTimer); endTimer = null;
-    if (playingBtn) { playingBtn.setAttribute('aria-pressed', 'false'); playingBtn.textContent = 'Play'; playingBtn = null; }
+    nodes = []; if (endTimer) clearInterval(endTimer); endTimer = null;
+    if (keepAwake) { try { keepAwake.pause(); } catch (e) { /* none */ } }
+    if (audio && audio.state === 'suspended') audio.resume().catch(() => {});        // a paused piece leaves it suspended
+    if (playingBtn) { label(playingBtn, 'stopped'); playingBtn = null; }
+  }
+  // Phones (2026-12-04): the sound is woken inside the tap itself. On an iPhone, Web Audio is silent while the ring
+  // switch is on silent: the page asks for media playback (navigator.audioSession, Safari 16.4 on), and a silent
+  // looping clip plays alongside, which makes older iPhones treat it as media too.
+  const SILENT = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';
+  function wake() {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not there */ }
+    if (!keepAwake) { keepAwake = new Audio(SILENT); keepAwake.loop = true; keepAwake.setAttribute('playsinline', ''); }
+    try { const p = keepAwake.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* not needed here */ }
+    const b = audio.createBuffer(1, 1, 22050), s = audio.createBufferSource();       // one silent sample: unlocks the sound
+    s.buffer = b; s.connect(audio.destination); s.start(0);
+    return audio.state === 'running' ? Promise.resolve() : audio.resume();
   }
   // one note in its sound, as the world's synth makes it (D159): soft triangle, bright filtered saw, hollow square,
   // pure sine, pluck (a saw whose filter closes fast), pad (two detuned saws and a triangle that swell in)
@@ -392,17 +414,26 @@ html{scroll-behavior:smooth}
     out.connect(audio.destination);
   }
   function play(btn, notes) {
-    if (playingBtn === btn) { stop(); return; }
-    stop();
-    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) { return; }
-    let t = audio.currentTime + 0.05;
-    for (const [letter, octave, secs, sound] of notes) {
-      if (letter !== 'R') voice(FREQ[letter] * Math.pow(2, octave - 4), sound, t, secs * 0.9);
-      t += secs;
+    if (playingBtn === btn) {                                // the same piece: pause, or go on from where it was
+      if (btn.dataset.state === 'playing') { audio.suspend().catch(() => {}); if (keepAwake) keepAwake.pause(); label(btn, 'paused'); }
+      else { wake().catch(() => {}); label(btn, 'playing'); }
+      return;
     }
-    playingBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
-    endTimer = setTimeout(stop, (t - audio.currentTime) * 1000 + 200);
-    window.__wkNodes = nodes.length;
+    stop();
+    let woken;
+    try { woken = wake(); } catch (e) { btn.textContent = 'No sound here'; return; }
+    playingBtn = btn; label(btn, 'playing');
+    woken.then(() => {
+      if (playingBtn !== btn) return;                        // another piece was tapped meanwhile
+      let t = audio.currentTime + 0.08;
+      for (const [letter, octave, secs, sound] of notes) {
+        if (letter !== 'R') voice(FREQ[letter] * Math.pow(2, octave - 4), sound, t, secs * 0.9);
+        t += secs;
+      }
+      endAt = t + 0.2;
+      endTimer = setInterval(() => { if (audio.currentTime >= endAt) stop(); }, 250);   // the sound's own clock: a pause pauses it
+      window.__wkNodes = nodes.length;
+    }).catch(() => { if (playingBtn === btn) { stop(); btn.textContent = 'Tap again to play'; } });
   }
   function paint(cv, rows) {
     const h = rows.length || 16, w = (rows[0] || '').length || 32, s = 8;
