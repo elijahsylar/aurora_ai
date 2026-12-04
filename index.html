@@ -280,7 +280,7 @@ html{scroll-behavior:smooth}
 <div id="lv-hint" style="position: absolute; bottom: 10px; left: 12px; display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A4A6B; background: rgba(255, 255, 255, 0.7); border-radius: 6px; padding: 3px 8px; pointer-events: none">drag to rotate · scroll to zoom · right-drag to pan</div>
 <div id="lv-badge" style="position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E6EAF2; background: rgba(10, 15, 30, 0.8); border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px; pointer-events: none"><span id="lv-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6B7890"></span><span id="lv-status">Between sessions</span></div>
 </div>
-<div style="flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 24px; align-items: start">
+<div style="flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 24px; align-items: stretch">
 <div id="lv-info" style="display: none; flex-direction: column; gap: 10px; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
 <div id="lv-who" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; color: #E6EAF2"></div>
 <dl id="lv-lines" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
@@ -305,11 +305,12 @@ html{scroll-behavior:smooth}
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span>Phi-4-mini</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
 </div>
-<div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 8px; margin-top: 6px; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
+<div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 8px; margin-top: auto; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">LATEST PAINTING</div>
 <div id="lv-last-title" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #E6EAF2; overflow-wrap: anywhere">Latest painting</div>
-<div><canvas id="lv-last" role="img" aria-label="Its latest finished painting" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
 <div id="lv-last-meta" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7890"></div>
+<div><canvas id="lv-last" role="img" aria-label="Its latest finished painting" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
+
 </div>
 </div>
 </div>
