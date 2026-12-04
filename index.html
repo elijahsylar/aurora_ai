@@ -286,16 +286,9 @@ html{scroll-behavior:smooth}
 <dl id="lv-lines" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; margin-top: 4px">AS IT CHOSE AT THE MIRROR</div>
 <dl id="lv-looks" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; margin-top: 4px">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">THE CANVAS NOW</div>
 <div><canvas id="lv-canvas" role="img" aria-label="The canvas on the easel, as it is now" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
-</div>
-<div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 6px">
-<div id="lv-last-title" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; overflow-wrap: anywhere">Latest painting</div>
-<div><canvas id="lv-last" role="img" aria-label="Its latest finished painting" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
-<div id="lv-last-meta" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7890"></div>
-</div>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -311,6 +304,12 @@ html{scroll-behavior:smooth}
 <div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span>Phi-4-mini</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+</div>
+<div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 8px; margin-top: 6px; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">LATEST PAINTING</div>
+<div id="lv-last-title" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #E6EAF2; overflow-wrap: anywhere">Latest painting</div>
+<div><canvas id="lv-last" role="img" aria-label="Its latest finished painting" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
+<div id="lv-last-meta" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7890"></div>
 </div>
 </div>
 </div>
@@ -764,7 +763,8 @@ html{scroll-behavior:smooth}
     window.__lvLastItem = p ? { run: p.run, label: p.label || '', number: p.number, title: p.title || '' } : null;
     if (!p) { box.style.display = 'none'; return; }
     box.style.display = 'flex';
-    $('lv-last-title').textContent = p.title ? p.title : 'Latest painting';
+    $('lv-last-title').textContent = p.title || '';
+    $('lv-last-title').style.display = p.title ? 'block' : 'none';     // untitled: the heading LATEST PAINTING is its label
     $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day}`;
     $('lv-last').setAttribute('aria-label', `${p.title || 'Its latest painting'}, finished in run ${p.run}`);
     paintCanvas({ w: Math.max(...p.rows.map((r) => r.length)), h: p.rows.length, rows: p.rows }, 'lv-last');
