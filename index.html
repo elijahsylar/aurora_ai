@@ -96,6 +96,7 @@ html{scroll-behavior:smooth}
 <a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #E6EAF2; text-decoration: none; padding: 10px 0">Aurora</a>
 <nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px">
 <a href="#live" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Live</a>
+<a href="#works" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Works</a>
 <a href="#how" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">How it works</a>
 <a href="#evaluation" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Evaluation</a>
 <a href="#timeline" style="color: #E6EAF2; text-decoration: none; padding: 12px 4px">Timeline</a>
@@ -300,6 +301,119 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </section>
+<section id="works" style="border-bottom: 1px solid #1B2540">
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">THE EVALUATION RUNS</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">What the models made in the evaluation runs, newest first: their paintings, drawn here from their grids; their music, played here from its notes; and their requests, with the answer each got. A request's words are shown only when it was built.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div role="tablist" aria-label="Kinds of works" style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" role="tab" class="wk-tab" data-kind="painting" aria-selected="true">Paintings</button>
+<button type="button" role="tab" class="wk-tab" data-kind="music" aria-selected="false">Music</button>
+<button type="button" role="tab" class="wk-tab" data-kind="request" aria-selected="false">Requests</button>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #A3AEC2">Model
+<select id="wk-model" style="font: inherit; color: #E6EAF2; background: #111A30; border: 1px solid #3A4A6B; border-radius: 8px; padding: 6px 10px"><option value="">All models</option></select></label>
+</div>
+<div id="wk-list" aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px"></div>
+<div id="wk-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3AEC2">Works appear here once the first evaluation run makes them.</div>
+</div>
+</section>
+<style>
+.wk-tab { font: 500 15px Inter, sans-serif; color: #A3AEC2; background: transparent; border: 1px solid #3A4A6B; border-radius: 999px; padding: 8px 16px; cursor: pointer }
+.wk-tab[aria-selected="true"] { color: #06281C; background: #34D399; border-color: #34D399 }
+.wk-card { background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.wk-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: #E6EAF2; overflow-wrap: anywhere }
+.wk-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2 }
+.wk-play { align-self: flex-start; font: 600 14px Inter, sans-serif; color: #06281C; background: #34D399; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer }
+.wk-play[aria-pressed="true"] { background: #F59E0B }
+</style>
+<script>
+// Works (2026-12-03): from data/works.json, which the laptop uploads when a work is finished or a request answered.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CELL = { K: '#141414', R: '#D72626', B: '#2454D6', Y: '#F4C81A', G: '#22A048', '.': '#F4F6FA' };
+  const FREQ = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.0, A: 440.0, B: 493.88 };   // the world's synth
+  let items = [], kind = 'painting', audio = null, nodes = [], playingBtn = null, endTimer = null;
+  function stop() {
+    for (const n of nodes) { try { n.stop(); } catch (e) { /* already stopped */ } }
+    nodes = []; if (endTimer) clearTimeout(endTimer); endTimer = null;
+    if (playingBtn) { playingBtn.setAttribute('aria-pressed', 'false'); playingBtn.textContent = 'Play'; playingBtn = null; }
+  }
+  // one note in its sound, as the world's synth makes it (D159): soft triangle, bright filtered saw, hollow square,
+  // pure sine, pluck (a saw whose filter closes fast), pad (two detuned saws and a triangle that swell in)
+  function voice(f, sound, at, len) {
+    const g = audio.createGain(); let out = g;
+    const filter = (hz, q) => { const lp = audio.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = hz; lp.Q.value = q || 0.7; g.connect(lp); out = lp; return lp; };
+    const osc = (type, detune) => { const o = audio.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = detune || 0; o.connect(g); o.start(at); o.stop(at + len + 0.08); nodes.push(o); };
+    const shape = (peak, attack, end) => { g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + attack); g.gain.exponentialRampToValueAtTime(0.0001, at + end); };
+    if (sound === 'bright') { osc('sawtooth'); filter(Math.min(f * 6, 6000), 2); shape(0.10, 0.015, len); }
+    else if (sound === 'hollow') { osc('square'); filter(Math.min(f * 8, 7000)); shape(0.08, 0.02, len); }
+    else if (sound === 'pure') { osc('sine'); shape(0.22, 0.03, len); }
+    else if (sound === 'pluck') { osc('sawtooth'); const lp = filter(Math.min(f * 10, 8000), 4); lp.frequency.setValueAtTime(Math.min(f * 10, 8000), at); lp.frequency.exponentialRampToValueAtTime(Math.max(f, 200), at + Math.min(len, 0.25)); shape(0.20, 0.005, Math.min(len, 0.6)); }
+    else if (sound === 'pad') { osc('sawtooth', -9); osc('sawtooth', 9); osc('triangle', 0); filter(Math.min(f * 3, 2400)); shape(0.07, Math.min(len * 0.4, 0.5), len + 0.05); }
+    else { osc('triangle'); shape(0.18, 0.02, len); }
+    out.connect(audio.destination);
+  }
+  function play(btn, notes) {
+    if (playingBtn === btn) { stop(); return; }
+    stop();
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) { return; }
+    let t = audio.currentTime + 0.05;
+    for (const [letter, octave, secs, sound] of notes) {
+      if (letter !== 'R') voice(FREQ[letter] * Math.pow(2, octave - 4), sound, t, secs * 0.9);
+      t += secs;
+    }
+    playingBtn = btn; btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
+    endTimer = setTimeout(stop, (t - audio.currentTime) * 1000 + 200);
+    window.__wkNodes = nodes.length;
+  }
+  function paint(cv, rows) {
+    const h = rows.length || 16, w = (rows[0] || '').length || 32, s = 8;
+    cv.width = w * s; cv.height = h * s;
+    const c = cv.getContext('2d');
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { c.fillStyle = CELL[ch] || CELL['.']; c.fillRect(x * s, y * s, s - 1, s - 1); }));
+  }
+  function render() {
+    const m = $('wk-model').value;
+    const shown = items.filter((i) => i.kind === kind && (!m || i.model === m))
+      .sort((a, b) => b.run - a.run || b.day - a.day || b.number - a.number);
+    stop();
+    $('wk-empty').style.display = shown.length ? 'none' : 'block';
+    $('wk-empty').textContent = items.length ? 'Nothing of this kind yet.' : 'Works appear here once the first evaluation run makes them.';
+    const meta = (i) => `<div class="wk-meta">${esc(i.model)} · run ${esc(i.run)} · world day ${esc(i.day)}</div>`;
+    $('wk-list').innerHTML = shown.map((i, k) => {
+      if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
+      if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
+      return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<div style="font-size:14px;color:#E6EAF2">${esc(i.answer)}</div>${i.text ? `<blockquote style="margin:0;padding-left:10px;border-left:2px solid #34D399;font-size:14px;color:#C7D0E0;overflow-wrap:anywhere">${esc(i.text)}</blockquote>` : ''}</div>`;
+    }).join('');
+    $('wk-list').querySelectorAll('canvas[data-k]').forEach((cv) => paint(cv, shown[+cv.dataset.k].rows || []));
+    $('wk-list').querySelectorAll('.wk-play').forEach((b) => b.addEventListener('click', () => play(b, shown[+b.dataset.k].notes)));
+  }
+  document.querySelectorAll('.wk-tab').forEach((b) => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('.wk-tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    render();
+  }));
+  $('wk-model').addEventListener('change', render);
+  async function load() {
+    try {
+      const r = await fetch(`data/works.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (JSON.stringify(d.items) === JSON.stringify(items)) return;
+      items = d.items || [];
+      const sel = $('wk-model'), keep = sel.value, models = [...new Set(items.map((i) => i.model))].sort();
+      sel.innerHTML = '<option value="">All models</option>' + models.map((m) => `<option${m === keep ? ' selected' : ''}>${esc(m)}</option>`).join('');
+      if (!playingBtn) render();
+    } catch (e) { /* no works yet */ }
+  }
+  load(); setInterval(load, 60000);
+})();
+</script>
 
 <section id="how">
 <div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 32px">
