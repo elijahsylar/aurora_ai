@@ -286,8 +286,17 @@ html{scroll-behavior:smooth}
 <dl id="lv-lines" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; margin-top: 4px">AS IT CHOSE AT THE MIRROR</div>
 <dl id="lv-looks" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.4"></dl>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; margin-top: 4px">THE CANVAS NOW</div>
-<canvas id="lv-canvas" role="img" aria-label="The canvas on the easel, as it is now" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; margin-top: 4px">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">THE CANVAS NOW</div>
+<div><canvas id="lv-canvas" role="img" aria-label="The canvas on the easel, as it is now" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
+</div>
+<div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 6px">
+<div id="lv-last-title" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2; overflow-wrap: anywhere">Latest painting</div>
+<div><canvas id="lv-last" role="img" aria-label="Its latest finished painting" style="display: block; max-width: 100%; border-radius: 4px; background: #24304D"></canvas></div>
+<div id="lv-last-meta" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7890"></div>
+</div>
+</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
@@ -723,24 +732,42 @@ html{scroll-behavior:smooth}
   };
   const CELL = { K: '#141414', R: '#D72626', B: '#2454D6', Y: '#F4C81A', G: '#22A048', '.': '#F4F6FA' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let last = null, painted = '';
+  let last = null, painted = {}, works = null, worksAt = 0;
   // the canvas: every row the canvas's width (a short row filled with blank cells), every cell the same whole number
   // of pixels, one pixel between cells
-  function paintCanvas(cv) {
+  function paintCanvas(cv, id) {
+    id = id || 'lv-canvas';
     const w = cv.w || 32, h = cv.h || 16;
     const rows = Array.from({ length: h }, (_, i) => ((cv.rows || [])[i] || '').padEnd(w, '.').slice(0, w));
-    const g = $('lv-canvas'), par = g.parentElement, cs = getComputedStyle(par), dpr = window.devicePixelRatio || 1;
+    const g = $(id), par = g.parentElement, cs = getComputedStyle(par), dpr = window.devicePixelRatio || 1;
     const room = (par.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) || 288;   // the box's inside width
     const cell = Math.max(3, Math.floor((room * dpr - 1) / w) - 1);           // whole device pixels, never scaled
     const key = JSON.stringify([rows, cell]);
-    if (key === painted) return;
-    painted = key;
+    if (key === painted[id]) return;
+    painted[id] = key;
     g.width = w * (cell + 1) + 1; g.height = h * (cell + 1) + 1;
     g.style.width = `${g.width / dpr}px`; g.style.height = `${g.height / dpr}px`;     // shown at its own size: no scaling
     const c = g.getContext('2d');
     c.fillStyle = '#24304D'; c.fillRect(0, 0, g.width, g.height);
     rows.forEach((row, y) => [...row].forEach((ch, x) => { c.fillStyle = CELL[ch] || CELL['.']; c.fillRect(1 + x * (cell + 1), 1 + y * (cell + 1), cell, cell); }));
-    window.__lvCanvas = { w, h, cell, rows: rows.length, widths: [...new Set(rows.map((r) => r.length))], shownPx: Math.round(g.getBoundingClientRect().width * dpr), drawnPx: g.width };
+    window[id === 'lv-canvas' ? '__lvCanvas' : '__lvLast'] = { w, h, cell, rows: rows.length, widths: [...new Set(rows.map((r) => r.length))], shownPx: Math.round(g.getBoundingClientRect().width * dpr), drawnPx: g.width };
+  }
+  // its latest finished painting, from data/works.json (read once a minute): the model running now, its newest run
+  // first (an evaluation run before a rehearsal or a beta of the same number), then the newest painting in it
+  async function latestPainting(d) {
+    if (!works || Date.now() - worksAt > 60000) {
+      try { const r = await fetch(`data/works.json?t=${Date.now()}`, { cache: 'no-store' }); if (r.ok) { works = await r.json(); worksAt = Date.now(); } } catch (e) { /* not yet */ }
+    }
+    const mine = ((works && works.items) || []).filter((i) => i.kind === 'painting' && i.model === d.model && (i.rows || []).length);
+    mine.sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || b.day - a.day || b.number - a.number);
+    const p = mine[0], box = $('lv-last-box');
+    window.__lvLastItem = p ? { run: p.run, label: p.label || '', number: p.number, title: p.title || '' } : null;
+    if (!p) { box.style.display = 'none'; return; }
+    box.style.display = 'flex';
+    $('lv-last-title').textContent = p.title ? p.title : 'Latest painting';
+    $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day}`;
+    $('lv-last').setAttribute('aria-label', `${p.title || 'Its latest painting'}, finished in run ${p.run}`);
+    paintCanvas({ w: Math.max(...p.rows.map((r) => r.length)), h: p.rows.length, rows: p.rows }, 'lv-last');
   }
   function draw(d) {
     const view = $('lv-view');
@@ -758,6 +785,7 @@ html{scroll-behavior:smooth}
       ['Clothes', a.clothing_color, 1]];                        // body and skin color are not shown (Elijah, 2026-12-04)
     $('lv-looks').innerHTML = looks.map(([k, v, c]) => `<dt style="color:#A3AEC2">${esc(k)}</dt><dd style="margin:0;color:#E6EAF2;overflow-wrap:anywhere">${val(v, c)}</dd>`).join('');
     paintCanvas(d.canvas || { w: 32, h: 16, rows: [] });
+    latestPainting(d);
   }
   // The sessions (docs/eval-plan.md): two a day, each on the developer's go: 04:00 and 13:00 Hawaii time, 14:00 and
   // 23:00 UTC. The next start is the first of those after now.
@@ -804,7 +832,7 @@ html{scroll-behavior:smooth}
     setTimeout(() => status(last), 4000);                 // once more when the 3D view has loaded
   }
   tick(); setInterval(tick, 15000); setInterval(() => status(last), 5000);
-  window.addEventListener('resize', () => { if (last) { painted = ''; paintCanvas(last.canvas || { w: 32, h: 16, rows: [] }); } });
+  window.addEventListener('resize', () => { if (last) { painted = {}; paintCanvas(last.canvas || { w: 32, h: 16, rows: [] }); latestPainting(last); } });
 })();
 </script>
 </body>
