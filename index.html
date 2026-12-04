@@ -456,8 +456,7 @@ html{scroll-behavior:smooth}
     const ms = models();
     if (!picked || !ms.includes(model)) model = ms[0] || '';
     $('wk-pick').style.display = ms.length ? 'flex' : 'none';
-    const nameOf = (m) => { const n = listed().filter((i) => i.model === m && i.name).sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || String(b.series || '').localeCompare(String(a.series || '')))[0]; return n ? ` - ${n.name}` : ''; };
-    $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m + nameOf(m))}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
+    $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m)}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
     $('wk-models').querySelectorAll('.wk-model').forEach((b) => b.addEventListener('click', () => { model = b.dataset.m; picked = true; drawModels(); render(); }));
     const n = (k) => listed().filter((i) => i.model === model && i.kind === k).length;
     if (!n(kind)) kind = ['painting', 'music', 'request'].find((k) => n(k)) || 'painting';     // never open on an empty kind
@@ -816,7 +815,8 @@ html{scroll-behavior:smooth}
     $('lv-last').setAttribute('aria-label', `${p.title || 'Its latest painting'}, finished in run ${p.run}`);
     paintCanvas({ w: Math.max(...p.rows.map((r) => r.length)), h: p.rows.length, rows: p.rows }, 'lv-last');
   }
-  // the three models: each with the name it chose at the mirror in its newest run (its running run first), and where it
+  // the three models: the one running now with the name it chose at the mirror in this run (a name from an earlier run is
+    // shown only on that run's works), and where each
   // stands: running now (evaluation or pre-evaluation), or the evaluation not started for it yet
   function threeModels(d) {
     const items = (works && works.items) || [];
@@ -824,7 +824,7 @@ html{scroll-behavior:smooth}
       const m = row.dataset.model;
       const mine = items.filter((i) => i.model === m && i.name).sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || String(b.series || '').localeCompare(String(a.series || '')));
       const running = d && d.model === m && Date.now() - Date.parse(d.updated_utc) < 60000;
-      const name = (d && d.model === m && (d.appearance || {}).name) || (mine[0] && mine[0].name) || '';
+      const name = running ? ((d.appearance || {}).name || '') : '';     // only the running model, its current run's name (Elijah, 2026-12-04)
       row.querySelector('.tm-name').textContent = name ? `${m} - ${name}` : m;
       const st = row.querySelector('.tm-status');
       const evalRun = items.some((i) => i.model === m && (i.phase === 'evaluation'));
