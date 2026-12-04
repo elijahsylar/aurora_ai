@@ -382,11 +382,11 @@ html{scroll-behavior:smooth}
   function render() {
     const m = $('wk-model').value;
     const shown = items.filter((i) => i.kind === kind && (!m || i.model === m) && (i.kind !== 'request' || i.text))   // approved or built only
-      .sort((a, b) => b.run - a.run || b.day - a.day || b.number - a.number);
+      .sort((a, b) => b.run - a.run || (a.label ? 1 : 0) - (b.label ? 1 : 0) || b.day - a.day || b.number - a.number);
     stop();
     $('wk-empty').style.display = shown.length ? 'none' : 'block';
     $('wk-empty').textContent = items.length ? 'Nothing of this kind yet.' : 'Works appear here once the first evaluation run makes them.';
-    const meta = (i) => `<div class="wk-meta">${esc(i.model)} · run ${esc(i.run)} · world day ${esc(i.day)}</div>`;
+    const meta = (i) => `<div class="wk-meta">${esc(i.model)} · run ${esc(i.run)}${i.label ? ` (${esc(i.label)})` : ''} · world day ${esc(i.day)}</div>`;
     $('wk-list').innerHTML = shown.map((i, k) => {
       if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
       if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
@@ -735,8 +735,8 @@ html{scroll-behavior:smooth}
     const a = d.appearance || {};
     const sw = (c) => { const col = css(c, ''); return col ? `<span aria-hidden="true" style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:1px solid #3A4A6B;background:${col}"></span>` : ''; };
     const val = (v, color) => v ? `${color ? sw(v) : ''}${esc(v)}` : '<span style="color:#6B7890">not chosen yet</span>';
-    const looks = [['Name', a.name], ['Body', a.body], ['Hairstyle', a.hairstyle], ['Hair', a.hair_color, 1], ['Eyes', a.eye_color, 1],
-      ['Skin', a.skin_color, 1], ['Clothes', a.clothing_color, 1]];
+    const looks = [['Name', a.name], ['Hairstyle', a.hairstyle], ['Hair', a.hair_color, 1], ['Eyes', a.eye_color, 1],
+      ['Clothes', a.clothing_color, 1]];                        // body and skin color are not shown (Elijah, 2026-12-04)
     $('lv-looks').innerHTML = looks.map(([k, v, c]) => `<dt style="color:#A3AEC2">${esc(k)}</dt><dd style="margin:0;color:#E6EAF2;overflow-wrap:anywhere">${val(v, c)}</dd>`).join('');
     const cv = d.canvas || { w: 32, h: 16, rows: [] }, g = $('lv-canvas');
     g.style.gridTemplateColumns = `repeat(${cv.w}, 1fr)`;
