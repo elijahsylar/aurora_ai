@@ -272,7 +272,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div id="lv-box" style="flex: 999 1 480px; align-self: flex-start; min-width: 0; position: relative; aspect-ratio: 16 / 9; min-height: 240px; background: #070B16; border: 1px solid #24304D; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <iframe id="lv-view" title="The world in 3D, as the model lives in it now" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #CFD6DD"></iframe>
-<div id="lv-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view opens with the first evaluation run.</div>
+<div id="lv-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #A3AEC2; text-align: center; padding: 24px">The live view shows the world while a session runs.</div>
 <div id="lv-hint" style="position: absolute; bottom: 10px; left: 12px; display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3A4A6B; background: rgba(255, 255, 255, 0.7); border-radius: 6px; padding: 3px 8px; pointer-events: none">drag to rotate · scroll to zoom · right-drag to pan</div>
 <div id="lv-badge" style="position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E6EAF2; background: rgba(10, 15, 30, 0.8); border: 1px solid #24304D; border-radius: 999px; padding: 6px 12px; pointer-events: none"><span id="lv-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6B7890"></span><span id="lv-status">Between sessions</span></div>
 </div>
@@ -288,7 +288,7 @@ html{scroll-behavior:smooth}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
 <div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span>Llama 2 7B</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2">not started</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #34D399">running · run 29</span>
 </div>
 <div style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #38BDF8"></span>Kimi-VL-A3B</span>
@@ -318,7 +318,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div id="wk-list" aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px"></div>
-<div id="wk-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3AEC2">Works appear here once the first evaluation run makes them.</div>
+<div id="wk-empty" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3AEC2">Works appear here as the runs make them.</div>
 </div>
 </section>
 <style>
@@ -500,7 +500,7 @@ html{scroll-behavior:smooth}
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation so far</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
 </div>
-<div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Begins soon</div>
+<div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Running</div>
 <div id="eval-cards" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"></div>
 <div id="eval-updated" hidden style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2"></div>
 </div>
@@ -686,8 +686,9 @@ html{scroll-behavior:smooth}
     var models = Array.isArray(d.models) ? d.models : [];
     var t = { runs_finished: 0, world_days: 0, steps: 0, unique_creations: 0 };
     models.forEach(function (m) { Object.keys(t).forEach(function (k) { t[k] += Number(m[k]) || 0; }); });
-    var started = t.runs_finished > 0 || t.world_days > 0 || t.steps > 0;
-    status.textContent = started && typeof d.status === 'string' && d.status ? d.status : 'Begins soon';
+    // the status line as data/evaluation.json gives it; the counts appear once a run has finished
+    status.textContent = typeof d.status === 'string' && d.status ? d.status : 'Running';
+    if (!(t.runs_finished > 0)) return;
     cards.textContent = '';
     cards.appendChild(card('All models', '', t, true, d));
     models.forEach(function (m, i) { cards.appendChild(card(String(m.name || ''), COLORS[i % COLORS.length], m, false, d)); });
@@ -698,7 +699,7 @@ html{scroll-behavior:smooth}
     fetch('data/evaluation.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } return r.json(); })
       .then(show)
-      .catch(function () { status.textContent = 'Begins soon'; });
+      .catch(function () { status.textContent = 'Running'; });
   }
 })();
 </script>
@@ -765,7 +766,7 @@ html{scroll-behavior:smooth}
       $('lv-empty').style.display = 'none';
       $('lv-badge').style.display = 'flex'; $('lv-info').style.display = 'flex'; $('lv-hint').style.display = 'block';
       draw(last);
-    } catch (e) { /* no live.json yet: the first evaluation run has not started */ }
+    } catch (e) { /* no live.json */ }
     status(last);
   }
   tick(); setInterval(tick, 15000); setInterval(() => status(last), 5000);
