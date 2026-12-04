@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-04",
-  "status": "Day 1 begins Dec 4, 2026, 1:00 PM HST (23:00 UTC), with run 30.",
+  "status": "Day 1 begins Dec 4, 2026, 3:00 PM HST (01:00 UTC, Dec 5), with run 30.",
   "runs_total": 9,
   "world_days_total": 27,
   "models": [
@@ -26,6 +26,6 @@
       "unique_creations": 0
     }
   ],
-  "start_utc": "2026-12-04T23:00:00Z",
+  "start_utc": "2026-12-05T01:00:00Z",
   "first_run": 30
 }
