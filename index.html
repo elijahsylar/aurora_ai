@@ -554,7 +554,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation so far</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">The evaluation began on December 4, 2026, at 2:04 PM Hawaii time (00:04 UTC on December 5), with run 30 (Llama 2 7B), on a frozen version of the world (eval-6), with no fixed seeds. The runs before it were pre-evaluation: rehearsals and betas. Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">The evaluation began on December 4, 2026, at 2:35 PM Hawaii time (00:35 UTC on December 5), with run 30 (Llama 2 7B), on a frozen version of the world (eval-7), with no seeds: the model's choices and the world's are random. The runs before it were pre-evaluation: rehearsals and betas. Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
 </div>
 <div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Running</div>
 <div id="eval-cards" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"></div>
@@ -632,7 +632,7 @@ html{scroll-behavior:smooth}
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px dashed #A3AEC2"></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 2:04 PM HST (00:04 UTC, DEC 5) · EVALUATION, DAY 1</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 2:35 PM HST (00:35 UTC, DEC 5) · EVALUATION, DAY 1</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The evaluation began with run 30, then the live watch</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three models, three repeats each, three simulated days per run, on a frozen version of the world and in rotating order. A creation is counted only if it is unique: not copied from the page and not a repeat of its own earlier work. Then three models rotating live on this site.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C7D0E0; background: #1B2540; border-radius: 6px; padding: 5px 10px">9 runs · 27 simulated days</span>
@@ -744,7 +744,7 @@ html{scroll-behavior:smooth}
     models.forEach(function (m) { Object.keys(t).forEach(function (k) { t[k] += Number(m[k]) || 0; }); });
     // the status line as data/evaluation.json gives it; the counts appear once a run has finished
     // Day 1 (data/evaluation.json start_utc): before it, when it begins; from it, that it began, with the run when one is live
-    var start = Date.parse(d.start_utc || '2026-12-05T00:04:37Z'), WHEN = 'Dec 4, 2026, 2:04 PM HST (00:04 UTC, Dec 5)';
+    var start = Date.parse(d.start_utc || '2026-12-05T00:35:43Z'), WHEN = 'Dec 4, 2026, 2:35 PM HST (00:35 UTC, Dec 5)';
     window.__evalStart = start;                              // the live view's overlay counts to it until then
     status.textContent = Date.now() < start ? 'Day 1 begins ' + WHEN + ', with run ' + (d.first_run || 30) + '.'
       : 'The evaluation is running: run 30 began ' + WHEN + '. Every run before it was pre-evaluation.';
@@ -858,7 +858,7 @@ html{scroll-behavior:smooth}
   // The sessions (docs/eval-plan.md): two a day, each on the developer's go: 04:00 and 13:00 Hawaii time, 14:00 and
   // 23:00 UTC. The next start is the first of those after now.
   function nextSession(now) {
-    const ev = window.__evalStart || Date.parse('2026-12-05T00:04:37Z');
+    const ev = window.__evalStart || Date.parse('2026-12-05T00:35:43Z');
     if (now < ev) {                                          // until the evaluation's day 1, the next session is its start
       const t = new Date(ev), mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()];
       return `${mon} ${t.getUTCDate()}, ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, "0")} UTC`;

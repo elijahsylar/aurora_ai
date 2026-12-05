@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-04",
-  "status": "The evaluation is running: run 30 began Dec 4, 2026, 2:04 PM HST (00:04 UTC, Dec 5).",
+  "status": "The evaluation is running: run 30 began Dec 4, 2026, 2:35 PM HST (00:35 UTC, Dec 5).",
   "runs_total": 9,
   "world_days_total": 27,
   "models": [
@@ -26,7 +26,7 @@
       "unique_creations": 0
     }
   ],
-  "start_utc": "2026-12-05T00:04:37Z",
+  "start_utc": "2026-12-05T00:35:43Z",
   "first_run": 30,
-  "version": "eval-6"
+  "version": "eval-7"
 }
