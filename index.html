@@ -295,15 +295,15 @@ html{scroll-behavior:smooth}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A3AEC2">THE THREE MODELS</div>
 <div data-model="Llama 2 7B" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #34D399"></span><span class="tm-name">Llama 2 7B</span></span>
-<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">pre-evaluation</span>
 </div>
 <div data-model="Kimi-VL-A3B" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #38BDF8"></span><span class="tm-name">Kimi-VL-A3B</span></span>
-<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">pre-evaluation</span>
 </div>
 <div data-model="Phi-4-mini" style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 12px 16px">
 <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #A78BFA"></span><span class="tm-name">Phi-4-mini</span></span>
-<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">evaluation not started</span>
+<span class="tm-status" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2; text-align: right">pre-evaluation</span>
 </div>
 <div id="lv-last-box" style="min-width: 0; display: none; flex-direction: column; gap: 8px; margin-top: auto; background: #111A30; border: 1px solid #24304D; border-radius: 10px; padding: 14px 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A3AEC2">LATEST PAINTING</div>
@@ -323,7 +323,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">WHAT THEY MADE</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids, and its music, played here from its notes. The evaluation begins with run 30; works from the runs before it are marked pre-evaluation (rehearsals and betas). New works appear here as a run makes them.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids, and its music, played here from its notes. Every run so far is pre-evaluation, and its works are marked so. New works appear here as a run makes them.</p>
 </div>
 <div id="wk-pick" style="display: none; flex-direction: column; gap: 14px">
 <div role="tablist" id="wk-models" aria-label="Models" style="display: flex; gap: 8px; flex-wrap: wrap"></div>
@@ -552,10 +552,10 @@ html{scroll-behavior:smooth}
 <section id="evaluation" style="background: #0E1528; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540">
 <div style="max-width: 1080px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation so far</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">The evaluation began on December 4, 2026, at 2:35 PM Hawaii time (00:35 UTC on December 5), with run 30 (Llama 2 7B), on a frozen version of the world (eval-7), with no seeds: the model's choices and the world's are random. The runs before it were pre-evaluation: rehearsals and betas. Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">The evaluation</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">The evaluation has not begun. Every run so far, up to and including run 39, is pre-evaluation. The evaluation will run on a frozen version of the world, with no seeds: the model's choices and the world's are random. Nine runs in all: three models, three runs each, three world days per run. A creation is counted only if it is unique.</p>
 </div>
-<div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">Running</div>
+<div id="eval-status" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #E6EAF2; background: #111A30; border: 1px solid #24304D; border-radius: 8px; padding: 10px 14px">The evaluation has not begun. Every run so far is pre-evaluation.</div>
 <div id="eval-cards" style="display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"></div>
 <div id="eval-updated" hidden style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3AEC2"></div>
 </div>
@@ -632,8 +632,8 @@ html{scroll-behavior:smooth}
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px dashed #A3AEC2"></span>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 2:35 PM HST (00:35 UTC, DEC 5) · PRE-EVALUATION</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The evaluation began with run 30, then the live watch</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three models, three repeats each, three simulated days per run, on a frozen version of the world and in rotating order. A creation is counted only if it is unique: not copied from the page and not a repeat of its own earlier work. Then three models rotating live on this site.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">Runs 30 to 39 and the live watch</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Runs on the evaluation's design: three models, three repeats each, three simulated days per run, on a frozen version of the world and in rotating order. A creation is counted only if it is unique: not copied from the page and not a repeat of its own earlier work. Then three models rotating live on this site. All of them are pre-evaluation.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C7D0E0; background: #1B2540; border-radius: 6px; padding: 5px 10px">9 runs · 27 simulated days</span>
 </div>
 
@@ -745,8 +745,7 @@ html{scroll-behavior:smooth}
     // Day 1 (data/evaluation.json start_utc): before it, when it begins; from it, that it began, with the run when one is live
     var start = Date.parse(d.start_utc || '2026-12-05T00:35:43Z'), WHEN = 'Dec 4, 2026, 2:35 PM HST (00:35 UTC, Dec 5)';
     window.__evalStart = start;                              // the live view's overlay counts to it until then
-    status.textContent = Date.now() < start ? 'Day 1 begins ' + WHEN + ', with run ' + (d.first_run || 30) + '.'
-      : 'The evaluation is running: run 30 began ' + WHEN + '. Every run before it was pre-evaluation.';
+    status.textContent = 'The evaluation has not begun. Every run so far is pre-evaluation.';   // Elijah, 2026-12-13
     window.__evalStatus = status.textContent;
     if (!(t.runs_finished > 0)) return;
     cards.textContent = '';
@@ -759,7 +758,7 @@ html{scroll-behavior:smooth}
     fetch('data/evaluation.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } return r.json(); })
       .then(show)
-      .catch(function () { status.textContent = 'Running'; });
+      .catch(function () { status.textContent = 'The evaluation has not begun. Every run so far is pre-evaluation.'; });
   }
 })();
 </script>
@@ -829,7 +828,7 @@ html{scroll-behavior:smooth}
       const st = row.querySelector('.tm-status');
       const evalRun = items.some((i) => i.model === m && (i.phase === 'evaluation'));
       st.textContent = running ? (d.phase === 'evaluation' ? `running · run ${d.run}` : `pre-evaluation · run ${d.run}`)
-        : (evalRun ? 'evaluation started' : 'evaluation not started');
+        : 'pre-evaluation';                                     // Elijah, 2026-12-13: every run is pre-evaluation
       st.style.color = running ? '#34D399' : '#A3AEC2';
     });
   }
