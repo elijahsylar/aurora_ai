@@ -256,8 +256,8 @@ html{scroll-behavior:smooth}
 </div>
 <div aria-hidden="true" style="position: relative; overflow: hidden; border-top: 1px solid #1B2540; border-bottom: 1px solid #1B2540; background: #0A0F1E; padding: 14px 0">
 <div style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A3AEC2; white-space: nowrap; animation: marquee 40s linear infinite">
-<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span>bedroom &gt; request a change</span><span style="color: #A78BFA">plot &gt; rest</span><span>bedroom &gt; read my requests</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
-<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span>bedroom &gt; request a change</span><span style="color: #A78BFA">plot &gt; rest</span><span>bedroom &gt; read my requests</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
+<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span style="color: #A78BFA">plot &gt; rest</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
+<div style="display: flex; gap: 40px; padding-right: 40px"><span>bedroom &gt; mirror &gt; mirror name</span><span style="color: #34D399">art studio &gt; make music &gt; play notes</span><span>bedroom &gt; write in the journal</span><span style="color: #FBBF24">art studio &gt; make art &gt; paint</span><span style="color: #A78BFA">plot &gt; rest</span><span style="color: #38BDF8">art studio &gt; make music &gt; change sound</span></div>
 </div>
 </div>
 </section>
@@ -323,14 +323,13 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">WHAT THEY MADE</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids; its music, played here from its notes; and the requests the developer approved or built, with their words and the answer each got. The evaluation begins with run 30; works from the runs before it are marked pre-evaluation (rehearsals and betas). New works appear here as a run makes them.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids, and its music, played here from its notes. The evaluation begins with run 30; works from the runs before it are marked pre-evaluation (rehearsals and betas). New works appear here as a run makes them.</p>
 </div>
 <div id="wk-pick" style="display: none; flex-direction: column; gap: 14px">
 <div role="tablist" id="wk-models" aria-label="Models" style="display: flex; gap: 8px; flex-wrap: wrap"></div>
 <div role="tablist" aria-label="Kinds of works" style="display: flex; gap: 6px; flex-wrap: wrap">
 <button type="button" role="tab" class="wk-tab" data-kind="painting" aria-selected="true">Paintings</button>
 <button type="button" role="tab" class="wk-tab" data-kind="music" aria-selected="false">Music</button>
-<button type="button" role="tab" class="wk-tab" data-kind="request" aria-selected="false">Requests</button>
 </div>
 </div>
 <div id="wk-list" aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px"></div>
@@ -445,7 +444,7 @@ html{scroll-behavior:smooth}
     const c = cv.getContext('2d');
     rows.forEach((row, y) => [...row].forEach((ch, x) => { c.fillStyle = CELL[ch] || CELL['.']; c.fillRect(x * s, y * s, s - 1, s - 1); }));
   }
-  const listed = () => items.filter((i) => i.kind !== 'request' || i.text);                 // requests: approved or built only
+  const listed = () => items.filter((i) => i.kind !== 'request');                           // 2026-12-12: requests are not part of the system; none is shown
   // the models that have work; the one running now first (and chosen until the visitor picks), then by newest run
   function models() {
     const newest = {};
@@ -459,7 +458,7 @@ html{scroll-behavior:smooth}
     $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m)}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
     $('wk-models').querySelectorAll('.wk-model').forEach((b) => b.addEventListener('click', () => { model = b.dataset.m; picked = true; drawModels(); render(); }));
     const n = (k) => listed().filter((i) => i.model === model && i.kind === k).length;
-    if (!n(kind)) kind = ['painting', 'music', 'request'].find((k) => n(k)) || 'painting';     // never open on an empty kind
+    if (!n(kind)) kind = ['painting', 'music'].find((k) => n(k)) || 'painting';     // never open on an empty kind
     document.querySelectorAll('.wk-tab').forEach((x) => {
       x.setAttribute('aria-selected', String(x.dataset.kind === kind));
       x.innerHTML = `${{ painting: 'Paintings', music: 'Music', request: 'Requests' }[x.dataset.kind]}<span class="wk-n">${n(x.dataset.kind)}</span>`;
@@ -525,7 +524,7 @@ html{scroll-behavior:smooth}
 <div class="rv" style="min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #34D399; border-radius: 6px; padding: 3px 9px; align-self: flex-start">2</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3">It picks one thing</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">Write in a journal, paint, compose, move, rest, or request a change to its world in its own words.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A3AEC2">Write in a journal, paint, compose, move or rest.</p>
 </div>
 <div class="rv" style="min-width: 0; background: #111A30; border: 1px solid #24304D; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0F1E; background: #FBBF24; border-radius: 6px; padding: 3px 9px; align-self: flex-start">3</span>
@@ -544,7 +543,7 @@ html{scroll-behavior:smooth}
 <pre style="margin: 0; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E6EAF2">[time: day 1, Tuesday 10:16, free time]
 [place: bedroom, at 7, 3]
 [near: mirror 1 north 1 east; desk 3 south 4 west]
-[can do: write in the journal; read the manual; request a change; rest; go to art studio; go to plot]</pre>
+[can do: write in the journal; read the manual; rest; go to art studio; go to plot]</pre>
 </div>
 </div>
 </div>
@@ -619,8 +618,8 @@ html{scroll-behavior:smooth}
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #06281C; background: #34D399; border-radius: 999px; padding: 3px 10px">NOW</span>
 </div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.25">A small world</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6EAF2; max-width: 720px">The model gets a bedroom, an art studio and an empty plot, with a journal, art supplies, a synth board and a way to request changes. The page states facts and never asks.</p>
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">[can do: write in the journal; make art; request a change]</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6EAF2; max-width: 720px">The model gets a bedroom, an art studio and an empty plot, with a journal, art supplies and a synth board. The page states facts and never asks.</p>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A7F3D0; background: #0A1F1A; border-radius: 6px; padding: 5px 10px">[can do: write in the journal; make art; make music]</span>
 </div>
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
