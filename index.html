@@ -470,12 +470,12 @@ html{scroll-behavior:smooth}
     stop();
     $('wk-empty').style.display = shown.length ? 'none' : 'block';
     $('wk-empty').textContent = listed().length ? `Nothing of this kind from ${model} yet.` : 'Works appear here once the first run makes them.';
-    const ph = (i) => i.phase || (i.run >= 30 && !i.label ? 'evaluation' : 'pre-evaluation');
+    const ph = () => 'pre-evaluation';                     // Elijah, 2026-12-13: every run up to and including run 39 is pre-evaluation
     const chip = (i) => `<span class="wk-phase" data-phase="${ph(i)}">${ph(i) === 'evaluation' ? 'Evaluation' : 'Pre-evaluation'}</span>`;
     const meta = (i) => `<div class="wk-meta">${chip(i)} ${esc(i.model)}${i.name ? ` - ${esc(i.name)}` : ''} · run ${esc(i.run)}${i.label ? ` (${esc(i.label)})` : ''} · world day ${esc(i.day)}</div>`;
     // the list in two groups, each under its heading: the evaluation (run 30 on), then the pre-evaluation before it
     const head = (k) => { const here = ph(shown[k]), before = k ? ph(shown[k - 1]) : null; if (here === before) return '';
-      return `<div class="wk-group" data-phase="${here}">${here === 'evaluation' ? 'Evaluation · from run 30, Dec 4, 2026' : 'Pre-evaluation · rehearsals and betas, before run 30'}</div>`; };
+      return `<div class="wk-group" data-phase="${here}">${here === 'evaluation' ? 'Evaluation · from run 30, Dec 4, 2026' : 'Pre-evaluation'}</div>`; };
     $('wk-list').innerHTML = shown.map((i, k) => head(k) + (() => {
       if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
       if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
@@ -631,7 +631,7 @@ html{scroll-behavior:smooth}
 
 <div class="rv" style="position: relative; display: flex; flex-direction: column; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #0A0F1E; border: 3px dashed #A3AEC2"></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 2:35 PM HST (00:35 UTC, DEC 5) · EVALUATION, DAY 1</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #34D399">DEC 4, 2026 · 2:35 PM HST (00:35 UTC, DEC 5) · PRE-EVALUATION</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3">The evaluation began with run 30, then the live watch</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3AEC2; max-width: 720px">Three models, three repeats each, three simulated days per run, on a frozen version of the world and in rotating order. A creation is counted only if it is unique: not copied from the page and not a repeat of its own earlier work. Then three models rotating live on this site.</p>
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C7D0E0; background: #1B2540; border-radius: 6px; padding: 5px 10px">9 runs · 27 simulated days</span>
@@ -811,7 +811,7 @@ html{scroll-behavior:smooth}
     box.style.display = 'flex';
     $('lv-last-title').textContent = p.title || '';
     $('lv-last-title').style.display = p.title ? 'block' : 'none';     // untitled: the heading LATEST PAINTING is its label
-    $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day}${(p.phase || (p.run >= 30 && !p.label ? 'evaluation' : 'pre-evaluation')) === 'pre-evaluation' ? ' · pre-evaluation' : ''}`;
+    $('lv-last-meta').textContent = `run ${p.run}${p.label ? ` (${p.label})` : ''} · world day ${p.day} · pre-evaluation`;
     $('lv-last').setAttribute('aria-label', `${p.title || 'Its latest painting'}, finished in run ${p.run}`);
     paintCanvas({ w: Math.max(...p.rows.map((r) => r.length)), h: p.rows.length, rows: p.rows }, 'lv-last');
   }
