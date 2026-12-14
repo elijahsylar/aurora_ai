@@ -323,13 +323,14 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #34D399">WHAT THEY MADE</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em">Works</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids, and its music, played here from its notes. Every run so far is pre-evaluation, and its works are marked so. New works appear here as a run makes them.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A3AEC2; max-width: 720px">Pick a model to see what it made, newest first: its paintings, drawn here from their grids, its music, played here from its notes, and its requests that were built, with what was built. Every run so far is pre-evaluation, and its works are marked so. New works appear here as a run makes them.</p>
 </div>
 <div id="wk-pick" style="display: none; flex-direction: column; gap: 14px">
 <div role="tablist" id="wk-models" aria-label="Models" style="display: flex; gap: 8px; flex-wrap: wrap"></div>
 <div role="tablist" aria-label="Kinds of works" style="display: flex; gap: 6px; flex-wrap: wrap">
 <button type="button" role="tab" class="wk-tab" data-kind="painting" aria-selected="true">Paintings</button>
 <button type="button" role="tab" class="wk-tab" data-kind="music" aria-selected="false">Music</button>
+<button type="button" role="tab" class="wk-tab" data-kind="request" aria-selected="false">Requests</button>
 </div>
 </div>
 <div id="wk-list" aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px"></div>
@@ -444,7 +445,7 @@ html{scroll-behavior:smooth}
     const c = cv.getContext('2d');
     rows.forEach((row, y) => [...row].forEach((ch, x) => { c.fillStyle = CELL[ch] || CELL['.']; c.fillRect(x * s, y * s, s - 1, s - 1); }));
   }
-  const listed = () => items.filter((i) => i.kind !== 'request');                           // 2026-12-12: requests are not part of the system; none is shown
+  const listed = () => items.filter((i) => i.kind !== 'request' || i.built);                // Elijah, 2026-12-14: only requests that were built, with what was built
   // the models that have work; the one running now first (and chosen until the visitor picks), then by newest run
   function models() {
     const newest = {};
@@ -458,7 +459,7 @@ html{scroll-behavior:smooth}
     $('wk-models').innerHTML = ms.map((m) => `<button type="button" role="tab" class="wk-model" data-m="${esc(m)}" aria-selected="${m === model}">${esc(m)}${m === nowModel ? '<span class="wk-now">RUNNING NOW</span>' : ''}</button>`).join('');
     $('wk-models').querySelectorAll('.wk-model').forEach((b) => b.addEventListener('click', () => { model = b.dataset.m; picked = true; drawModels(); render(); }));
     const n = (k) => listed().filter((i) => i.model === model && i.kind === k).length;
-    if (!n(kind)) kind = ['painting', 'music'].find((k) => n(k)) || 'painting';     // never open on an empty kind
+    if (!n(kind)) kind = ['painting', 'music', 'request'].find((k) => n(k)) || 'painting';     // never open on an empty kind
     document.querySelectorAll('.wk-tab').forEach((x) => {
       x.setAttribute('aria-selected', String(x.dataset.kind === kind));
       x.innerHTML = `${{ painting: 'Paintings', music: 'Music', request: 'Requests' }[x.dataset.kind]}<span class="wk-n">${n(x.dataset.kind)}</span>`;
@@ -479,7 +480,7 @@ html{scroll-behavior:smooth}
     $('wk-list').innerHTML = shown.map((i, k) => head(k) + (() => {
       if (i.kind === 'painting') return `<div class="wk-card"><canvas data-k="${k}" role="img" aria-label="${esc(i.title || 'Untitled')}, a painting by ${esc(i.model)}" style="width:100%;height:auto;border-radius:6px;background:#F4F6FA"></canvas><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}</div>`;
       if (i.kind === 'music') return `<div class="wk-card"><div class="wk-title">${esc(i.title || 'Untitled')}</div>${meta(i)}<div class="wk-meta">${i.notes.length} notes · ${Math.round(i.notes.reduce((s, n) => s + n[2], 0))} seconds · ${esc([...new Set(i.notes.map((n) => n[3]))].join(', '))}</div><button type="button" class="wk-play" data-k="${k}" aria-pressed="false" aria-label="Play ${esc(i.title || 'Untitled')}">Play</button></div>`;
-      return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<blockquote style="margin:0;padding-left:10px;border-left:2px solid #34D399;font-size:14px;color:#C7D0E0;overflow-wrap:anywhere">${esc(i.text)}</blockquote><div style="font-size:14px;color:#E6EAF2">${esc(i.answer)}</div></div>`;
+      return `<div class="wk-card"><div class="wk-title">Request ${esc(i.number)}</div>${meta(i)}<div style="font-size:14px;color:#E6EAF2;overflow-wrap:anywhere"><span style="color:#34D399">Built:</span> ${esc(i.built)}</div></div>`;
     })()).join('');
     $('wk-list').querySelectorAll('canvas[data-k]').forEach((cv) => paint(cv, shown[+cv.dataset.k].rows || []));
     $('wk-list').querySelectorAll('.wk-play').forEach((b) => b.addEventListener('click', () => play(b, shown[+b.dataset.k].notes)));
